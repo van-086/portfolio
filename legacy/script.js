@@ -509,10 +509,38 @@
   /* ------------------------------------------------------
      9. Reveal on scroll (with sibling stagger)
      ------------------------------------------------------ */
+  // section titles: wrap each word so they can slide up one after another
+  $$('.section__title').forEach((title) => {
+    const words = title.textContent.trim().split(/\s+/);
+    title.setAttribute('aria-label', words.join(' '));
+    title.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+    title.classList.add('split-title');
+  });
+
+  // stack icons draw themselves: pathLength="1" lets CSS animate any shape
+  $$('.stack__card > svg *').forEach((el) => el.setAttribute('pathLength', '1'));
+
+  // eyebrow labels ("02 / Selected work") scramble in like a terminal
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#$%&_';
+  function scramble(el) {
+    if (reduceMotion) return;
+    const text = el.textContent;
+    const start = performance.now();
+    const DURATION = 750;
+    (function frame(now) {
+      const t = Math.min(1, (now - start) / DURATION);
+      const shown = Math.floor(t * text.length);
+      el.textContent = [...text].map((ch, i) => (i < shown || ch === ' ' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+      if (t < 1) requestAnimationFrame(frame);
+      else el.textContent = text;
+    })(start);
+  }
+
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-in');
+      if (entry.target.classList.contains('eyebrow')) scramble(entry.target);
       revealObserver.unobserve(entry.target);
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
@@ -652,8 +680,27 @@
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        // -1..1 from the card's center: the mockup drifts with the pointer
+        card.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+        card.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--px', 0);
+        card.style.setProperty('--py', 0);
       });
     });
+    // hero: orbit rings and headline drift slightly with the pointer
+    const hero = $('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', (e) => {
+        hero.style.setProperty('--hx', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+        hero.style.setProperty('--hy', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+      });
+      hero.addEventListener('pointerleave', () => {
+        hero.style.setProperty('--hx', 0);
+        hero.style.setProperty('--hy', 0);
+      });
+    }
     $$('[data-tilt]').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -906,6 +953,31 @@
     btn.classList.add('is-copied');
     setTimeout(() => btn.classList.remove('is-copied'), 1600);
   }));
+
+  /* ------------------------------------------------------
+     FAQ answers open and close with a smooth height animation
+     ------------------------------------------------------ */
+  function smoothDetails(d) {
+    const summary = $('summary', d);
+    summary.addEventListener('click', (e) => {
+      if (reduceMotion) return;
+      e.preventDefault();
+      if (d.dataset.animating) return;
+      d.dataset.animating = '1';
+      const from = d.offsetHeight;
+      const borders = d.offsetHeight - d.clientHeight;
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const to = opening ? d.offsetHeight : summary.offsetHeight + borders;
+      d.style.overflow = 'hidden';
+      d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 450, easing: EASE }).onfinish = () => {
+        if (!opening) d.open = false;
+        d.style.overflow = '';
+        delete d.dataset.animating;
+      };
+    });
+  }
+  $$('.faq details').forEach(smoothDetails);
 
   /* ------------------------------------------------------
      18. Clock (UTC+7) + year

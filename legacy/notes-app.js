@@ -247,6 +247,56 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sidebar.classList.contains('is-open')) setSidebar(false); });
 
   /* ------------------------------------------------------
+     Motion helpers (skipped when reduced motion is on)
+     ------------------------------------------------------ */
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  function smoothDetails(d) {
+    const summary = $('summary', d);
+    summary.addEventListener('click', (e) => {
+      if (reduceMotion) return;
+      e.preventDefault();
+      if (d.dataset.animating) return;
+      d.dataset.animating = '1';
+      const from = d.offsetHeight;
+      const borders = d.offsetHeight - d.clientHeight;
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const to = opening ? d.offsetHeight : summary.offsetHeight + borders;
+      d.style.overflow = 'hidden';
+      d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 420, easing: EASE }).onfinish = () => {
+        if (!opening) d.open = false;
+        d.style.overflow = '';
+        delete d.dataset.animating;
+      };
+    });
+  }
+  // blocks of a note fade up as they scroll into view
+  const blockObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      blockObserver.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  function revealBlocks(prose) {
+    if (reduceMotion || !blockObserver) return;
+    prose.classList.add('reveal-ready');
+    [...prose.children].forEach((el) => blockObserver.observe(el));
+  }
+  // page content slides in on every route change
+  function enter(el) {
+    if (reduceMotion) return;
+    el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: EASE });
+  }
+  function staggerCards(root) {
+    if (reduceMotion) return;
+    $$('.note-card', root).forEach((c, i) => c.animate(
+      [{ opacity: 0, transform: 'translateY(24px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: Math.min(i, 10) * 50, easing: EASE, fill: 'backwards' }
+    ));
+  }
+
+  /* ------------------------------------------------------
      4. Views: overview and single note
      ------------------------------------------------------ */
   const main = $('[data-docs-main]');
@@ -279,7 +329,10 @@
       const t = b.dataset.tech;
       $$('[data-tech]', main).forEach((x) => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on)); });
       $('[data-note-grid]', main).innerHTML = byDate.filter((n) => t === 'all' || n.tech === t).map(card).join('');
+      staggerCards(main);
     }));
+    enter($('.docs-hero', main));
+    staggerCards(main);
     toc.innerHTML = '';
     setActive('');
   }
@@ -308,6 +361,9 @@
     const prose = $('[data-prose]', main);
     buildQA(prose);
     buildToc(prose);
+    $$('.qa__item', prose).forEach(smoothDetails);
+    enter($('.note', main));
+    revealBlocks(prose);
     setActive(n.slug);
   }
 

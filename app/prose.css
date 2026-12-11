@@ -1,0 +1,69 @@
+/* =========================================================
+   Note content (HTML made by lib/markdown.ts). This markup
+   comes from Markdown, so it is styled here instead of with
+   utility classes in the components.
+   ========================================================= */
+.note-prose { margin-top: 12px; color: var(--muted); font-size: 16.5px; line-height: 1.75; }
+.note-prose h2 { margin: 56px 0 14px; scroll-margin-top: 88px; font-family: var(--ff-display); font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--text); }
+.note-prose h3 { margin: 36px 0 10px; scroll-margin-top: 88px; font-family: var(--ff-display); font-size: 21px; font-weight: 700; color: var(--text); }
+.note-prose h4 { margin: 28px 0 8px; font-size: 16px; font-weight: 700; color: var(--text); }
+.note-prose p { margin: 0 0 16px; }
+.note-prose strong { color: var(--text); font-weight: 600; }
+.note-prose em { color: inherit; font-style: italic; }
+.note-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.note-prose ul, .note-prose ol { margin: 0 0 18px; padding-left: 22px; }
+.note-prose ul { list-style: disc; }
+.note-prose ol { list-style: decimal; }
+.note-prose li { margin-bottom: 6px; }
+.note-prose li::marker { color: var(--accent); }
+.note-prose hr { margin: 40px 0; border: 0; border-top: 1px solid var(--line); }
+.note-prose :not(pre) > code { padding: 2px 7px; border-radius: 6px; background: var(--chip-bg); font-family: var(--ff-mono); font-size: .86em; color: var(--text); overflow-wrap: anywhere; }
+
+/* code blocks stay dark in both themes */
+.note-prose .code { margin: 6px 0 22px; border: 1px solid #26262E; border-radius: 14px; overflow: hidden; background: #0E0E12; transition: border-color .3s; }
+.note-prose .code:hover { border-color: #3A3A44; }
+.note-prose .code__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid #1F1F26; font-family: var(--ff-mono); font-size: 12px; color: #8A8A94; }
+.note-prose .code__copy { padding: 4px 10px; border-radius: 7px; border: 1px solid #2E2E36; font-family: var(--ff-mono); font-size: 11px; color: #B4B4BC; transition: border-color .2s, color .2s, transform .15s; }
+.note-prose .code__copy:hover { border-color: #C8F65D; color: #EDEDEF; }
+.note-prose .code__copy:active { transform: scale(.94); }
+.note-prose .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: var(--ff-mono); font-size: 13.5px; line-height: 1.7; color: #E4E4EA; tab-size: 4; }
+.note-prose .code .tok-c { color: #6E6E7A; }
+
+/* tables */
+.note-prose .table { margin: 6px 0 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.note-prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+.note-prose th { padding: 11px 16px; text-align: left; background: var(--surface-2); font-family: var(--ff-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.note-prose td { padding: 11px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.note-prose td:first-child { color: var(--text); }
+
+/* quotes and callouts */
+.note-prose .callout { margin: 6px 0 22px; padding: 16px 20px; border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 12px; background: var(--surface); }
+.note-prose .callout > :last-child { margin-bottom: 0; }
+.note-prose .callout__label { display: block; margin-bottom: 4px; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.note-prose .callout--tip, .note-prose .callout--note { border-left-color: var(--accent); }
+.note-prose .callout--tip .callout__label, .note-prose .callout--note .callout__label { color: var(--accent); }
+.note-prose .callout--warning, .note-prose .callout--important { border-left-color: #F5A524; }
+.note-prose .callout--warning .callout__label, .note-prose .callout--important .callout__label { color: #E8961A; }
+
+/* Q&A: the "## Questions & answers" section */
+.note-prose .qa { border-top: 1px solid var(--line); }
+.note-prose .qa__item { border-bottom: 1px solid var(--line); }
+.note-prose .qa__item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; list-style: none;
+  font-family: var(--ff-display); font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--text); transition: color .2s;
+}
+.note-prose .qa__item summary::-webkit-details-marker { display: none; }
+.note-prose .qa__item summary:hover { color: var(--accent); }
+.note-prose .qa__icon { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); transition: transform .4s var(--ease), background .3s, border-color .3s; }
+.note-prose .qa__icon::before, .note-prose .qa__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: currentColor; }
+.note-prose .qa__icon::after { transform: rotate(90deg); }
+.note-prose .qa__item[open] .qa__icon { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.note-prose .qa__a { padding: 0 44px 8px 0; }
+@media (max-width: 560px) { .note-prose .qa__a { padding-right: 0; } }
+
+/* blocks fade up as they scroll into view (classes added by NoteBody) */
+.note-prose.reveal-ready > * { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.note-prose.reveal-ready > .is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .note-prose.reveal-ready > * { opacity: 1; transform: none; }
+}
