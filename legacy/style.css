@@ -731,6 +731,44 @@ html[data-theme="light"] .nav__icon .icon-moon { display: block; }
 .note-card p { margin: 0; flex: 1; color: var(--muted); font-size: 15px; }
 .note-card__foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
 
+/* ---------- Extra motion (all switched off by prefers-reduced-motion) ---------- */
+/* section titles: words slide up in turn (markup added by script.js) */
+[data-reveal].split-title { opacity: 1; transform: none; }
+.split-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.split-title .w > span {
+  display: inline-block; transform: translateY(110%) rotate(5deg); transform-origin: left bottom;
+  transition: transform 1.1s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 80ms);
+}
+.split-title.is-in .w > span { transform: none; }
+
+/* project visuals uncover upward, the mockup settles from a slight zoom */
+.project[data-reveal] .project__visual { clip-path: inset(100% 0 0 0 round var(--radius)); transition: clip-path 1.3s var(--ease-in-out) var(--d, 0s), border-color .4s, box-shadow .5s var(--ease); }
+.project[data-reveal].is-in .project__visual { clip-path: inset(0 0 0 0 round var(--radius)); }
+.project[data-reveal] .mk-stage { scale: 1.12; transition: scale 1.6s var(--ease) var(--d, 0s), translate .6s var(--ease); }
+.project[data-reveal].is-in .mk-stage { scale: 1; }
+/* pointer parallax (--px / --py set by script.js) */
+.project .mk-stage { translate: calc(-50% + var(--px, 0) * -14px) calc(-50% + var(--py, 0) * -10px); }
+.project__tag, .project__arrow { translate: calc(var(--px, 0) * 4px) calc(var(--py, 0) * 4px); transition: translate .6s var(--ease), background .3s, color .3s, transform .5s var(--ease); }
+
+/* hero drifts with the pointer (--hx / --hy set by script.js) */
+.hero__orbit { translate: calc(var(--hx, 0) * -26px) calc(var(--hy, 0) * -26px); transition: translate 1.2s var(--ease); }
+.hero__content { translate: calc(var(--hx, 0) * 8px) calc(var(--hy, 0) * 6px); transition: translate 1.2s var(--ease); }
+
+/* stack icons draw their lines */
+.stack__card > svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease) calc(var(--d, 0s) + .35s); }
+.stack__card.is-in > svg * { stroke-dashoffset: 0; }
+
+/* timeline dots light up when reached */
+.timeline__item::before { transition: background .6s var(--ease) .3s, box-shadow .6s var(--ease) .3s; }
+.timeline__item.is-in::before { background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft), 0 0 22px var(--accent-soft); }
+
+/* note cards lift with a small arrow */
+.note-card::after {
+  content: "→"; position: absolute; right: 24px; top: 22px; font-family: var(--font-mono); color: var(--accent);
+  opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .4s var(--ease);
+}
+.note-card:hover::after { opacity: 1; transform: none; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .nav__links, .nav__clock { display: none; }
@@ -760,4 +798,9 @@ html[data-theme="light"] .nav__icon .icon-moon { display: block; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   [data-reveal], [data-hero-in], .line > span { opacity: 1 !important; transform: none !important; }
   .about__statement .word { opacity: 1; }
+  .split-title .w > span, .mk-stage { transform: none !important; scale: 1 !important; }
+  .project[data-reveal] .project__visual { clip-path: none !important; }
+  .stack__card > svg * { stroke-dashoffset: 0 !important; }
+  .hero__orbit, .hero__content, .project .mk-stage, .project__tag, .project__arrow { translate: none !important; }
+  .project .mk-stage { translate: -50% -50% !important; }
 }

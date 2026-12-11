@@ -145,6 +145,20 @@ body.docs { overflow-x: clip; }
 .pager span { font-weight: 500; color: var(--text); }
 .pager--next { grid-column: 2; text-align: right; }
 
+/* ---------- Motion ---------- */
+.prose.reveal-ready > * { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.prose.reveal-ready > .is-in { opacity: 1; transform: none; }
+.docs-toc button { position: relative; }
+.docs-toc button.is-active { padding-left: 18px; transition: color .2s, border-color .2s, padding .3s var(--ease); }
+.side-link { transition: background .2s, color .2s, padding .3s var(--ease); }
+.side-link:hover:not(.is-active) { padding-left: 16px; }
+.code { transition: border-color .3s; }
+.code:hover { border-color: #3A3A44; }
+.code__copy:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .prose.reveal-ready > * { opacity: 1; transform: none; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .docs-layout { grid-template-columns: 240px minmax(0, 1fr); }
