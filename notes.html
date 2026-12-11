@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes · Sovan</title>
+  <meta name="description" content="Sovan's learning notes: setup guides, notes and Q&A for Laravel, Next.js, Nginx, Docker and more.">
+  <meta name="theme-color" content="#0A0A0C">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body class="docs">
+
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <header class="docs-top">
+    <div class="docs-top__inner">
+      <a href="index.html" class="logo">sovan<span>.</span>dev</a>
+      <span class="docs-top__crumb mono">/ notes</span>
+      <div class="docs-top__right">
+        <a href="index.html" class="docs-top__back">← Portfolio</a>
+        <button class="nav__icon docs-menu-btn" data-sidebar-toggle aria-label="Show notes list" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <button class="nav__icon" data-theme-toggle aria-label="Switch to light theme" title="Light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="docs-side" data-sidebar>
+      <label class="docs-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Search notes" data-note-search aria-label="Search notes">
+        <kbd data-kbd>Ctrl K</kbd>
+      </label>
+      <nav data-note-nav aria-label="Notes"></nav>
+    </aside>
+    <main class="docs-main" data-docs-main></main>
+    <aside class="docs-toc" data-toc aria-label="On this page"></aside>
+  </div>
+
+  <!-- =====================================================================
+       YOUR NOTES
+       Each note is one <script type="text/markdown" data-note> block.
+       To add a note: copy a block, change the data-* fields, write Markdown.
+
+         data-slug     short id used in the link: notes.html#/your-slug
+         data-title    note title
+         data-tech     topic; notes with the same topic are grouped together
+         data-level    Beginner / Intermediate / Advanced (optional)
+         data-date     YYYY-MM-DD (newest first on the overview)
+         data-tags     comma separated (optional)
+         data-summary  one sentence shown on cards and under the title
+
+       Markdown you can use:
+         ## Heading            ### Smaller heading
+         **bold**  *italic*  `code`  [link](https://...)
+         - list item           1. numbered item
+         > **Tip:** text       (also Note:, Warning:, Important:)
+         | table | header |    (second row: |---|---|)
+         ```bash file-name     code block with a language and an optional title
+         ```
+       Inside a note, add a backslash so the note can't end early
+       (tools like Live Server insert code before the first closing body tag):
+         closing script, body, head and html tags  ->  <\/script> <\/body> <\/head> <\/html>
+         the start of an HTML comment              ->  <\!--
+       They display normally on the page.
+       A section named "## Questions & answers" turns every
+       "### question" under it into an item that opens and closes.
+       ===================================================================== -->
+
+  <script type="text/markdown" data-note
+    data-slug="how-i-learn"
+    data-title="How I learn a new technology"
+    data-tech="Learning"
+    data-level="All levels"
+    data-date="2026-12-11"
+    data-tags="method, docs, notes"
+    data-summary="The simple loop I use for every framework, database or server tool, and how I write these notes.">
+    ## The loop I use
+
+    Every new technology goes through the same five steps. It works for a framework, a database or a server tool.
+
+    1. **Read the official "getting started".** Only the first pages, not the whole docs.
+    2. **Build the smallest thing that works.** One page, one route, one table.
+    3. **Break it on purpose.** Change a setting, delete a file, read the error message.
+    4. **Build something real.** A small tool I actually need, from start to finish.
+    5. **Write it down here.** Setup steps, the errors I hit and how I fixed them.
+
+    ## Where I look things up
+
+    | Source | Use it for |
+    |---|---|
+    | Official docs | The correct way, for the current version |
+    | Release notes / changelog | What changed between versions |
+    | GitHub issues | Strange errors other people already hit |
+    | Source code | How something really works inside |
+
+    > **Tip:** When an error appears, search for the exact message together with the tool name. Someone has almost always hit it before.
+
+    ## How I write a note
+
+    Each note here follows the same shape so it is easy to come back to:
+
+    - **What it is**: one or two sentences.
+    - **Setup**: commands in order, ready to copy.
+    - **Folders that matter**: where things live in the project.
+    - **Common errors**: the message and the fix.
+    - **Questions & answers**: things I asked myself while learning.
+
+    ## Questions & answers
+
+    ### How long does it take to learn a new framework?
+    Getting a first project running takes a day or two. Feeling comfortable takes a few real projects. The goal is not to know everything, it is to know where to look.
+
+    ### Should I watch videos or read the docs?
+    Both. Videos are good for seeing the workflow once. Docs are better for details and stay up to date.
+
+    ### How do I remember all the commands?
+    I don't. I write them in notes like these and copy them when I need them.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="php-modern"
+    data-title="Modern PHP 8: the features I use daily"
+    data-tech="PHP"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="php 8.4, composer, enums, types"
+    data-summary="Installing PHP, the PHP 8 features that make code shorter and safer, and Composer basics.">
+    ## What it is
+
+    PHP is the language behind Laravel. Since PHP 8 it has strong types, enums, `match` and much cleaner syntax than older PHP code you find online.
+
+    ## Install
+
+    | System | How |
+    |---|---|
+    | Windows | Laragon or XAMPP (PHP + MySQL in one installer), or the zip from php.net |
+    | macOS | `brew install php` |
+    | Ubuntu | `sudo apt install php-cli php-mbstring php-xml php-curl php-mysql php-zip` |
+
+    ```bash
+    php -v          # version
+    php -m          # installed extensions
+    php --ini       # where php.ini is
+    ```
+
+    ## PHP 8 features worth knowing
+
+    ```php app/Models/Post.php
+    enum Status: string {
+        case Draft = 'draft';
+        case Published = 'published';
+    }
+
+    final class Post {
+        // constructor promotion: declares and assigns the properties
+        public function __construct(
+            public readonly int $id,
+            public string $title,
+            public Status $status = Status::Draft,
+        ) {}
+    }
+
+    $post = new Post(id: 1, title: 'Hello');   // named arguments
+
+    echo match ($post->status) {               // match returns a value, strict comparison
+        Status::Draft => 'Not live yet',
+        Status::Published => 'Live',
+    };
+
+    echo $user?->profile?->city;                // nullsafe: null instead of an error
+    ```
+
+    ## New in PHP 8.4
+
+    ```php
+    class User {
+        public private(set) string $name;   // read anywhere, write only inside the class
+
+        public string $email {
+            set => strtolower($value);      // property hook runs on every write
+        }
+    }
+
+    $first = array_find($users, fn ($u) => $u->active);   // first match or null
+    new User()->greet();                                   // no extra parentheses needed
+    ```
+
+    ## Composer in 30 seconds
+
+    ```bash
+    composer init                     # new composer.json
+    composer require guzzlehttp/guzzle
+    composer require --dev pestphp/pest
+    composer install                  # install from composer.lock
+    composer dump-autoload            # refresh class autoloading
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `Class "App\..." not found` | Check the namespace matches the folder, then `composer dump-autoload` |
+    | `Call to undefined function mb_strlen()` | Install or enable the `mbstring` extension |
+    | `Allowed memory size ... exhausted` | Raise `memory_limit` in php.ini, or process data in chunks |
+    | `could not find driver` | Install the PDO extension for your database, e.g. `php-mysql` |
+
+    ## Questions & answers
+
+    ### `readonly` or a private property with a getter?
+    `readonly` is shorter when a value is set once in the constructor and never changes.
+
+    ### Why use enums instead of strings?
+    The editor and PHP catch typos for you, and `Status::from('draft')` turns database values back into enums safely.
+
+    ### Which PHP version should I use?
+    The newest version your framework and hosting support. Each release is faster and gets security fixes for longer.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="laravel-setup"
+    data-title="Setting up a new Laravel project"
+    data-tech="Laravel"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="php, composer, mysql, artisan"
+    data-summary="From an empty folder to a running Laravel app with a MySQL database, plus the errors you will probably meet.">
+    ## What it is
+
+    Laravel is a PHP framework for building web apps and APIs. It comes with routing, a database layer (Eloquent), migrations, queues, mail and a command-line tool called Artisan.
+
+    ## Requirements
+
+    - PHP 8.2 or newer (check the docs for your Laravel version)
+    - Composer
+    - A database: MySQL, PostgreSQL or SQLite
+    - Node.js and npm, for front-end assets with Vite
+
+    Check what you have installed:
+
+    ```bash
+    php -v
+    composer -V
+    node -v
+    ```
+
+    ## Create the project
+
+    ```bash
+    # option 1: with Composer
+    composer create-project laravel/laravel my-app
+
+    # option 2: with the Laravel installer
+    composer global require laravel/installer
+    laravel new my-app
+    ```
+
+    ## Configure the environment
+
+    ```bash
+    cd my-app
+    cp .env.example .env     # only if .env does not exist yet
+    php artisan key:generate
+    ```
+
+    Open `.env` and set the database. New projects use SQLite by default. To use MySQL:
+
+    ```env .env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=my_app
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
+
+    Then create the tables:
+
+    ```bash
+    php artisan migrate
+    ```
+
+    ## Run it
+
+    ```bash
+    npm install
+    npm run dev          # Vite: keep this running
+    php artisan serve    # in a second terminal
+    ```
+
+    Open http://127.0.0.1:8000 in the browser.
+
+    ## Folders that matter
+
+    | Folder | What lives there |
+    |---|---|
+    | `app/Models` | Eloquent models |
+    | `app/Http/Controllers` | Controllers |
+    | `routes/web.php` | Web routes |
+    | `resources/views` | Blade templates |
+    | `database/migrations` | Table definitions |
+    | `config/` | Settings, mostly read from `.env` |
+
+    ## First feature: a resource
+
+    ```bash
+    php artisan make:model Post -mcr
+    ```
+
+    This creates the model, a migration and a resource controller. Then add the route:
+
+    ```php routes/web.php
+    use App\Http\Controllers\PostController;
+
+    Route::resource('posts', PostController::class);
+    ```
+
+    `php artisan route:list` shows every route it created.
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `No application encryption key has been specified` | Run `php artisan key:generate` |
+    | `SQLSTATE[HY000] [1045] Access denied` | Check the DB_ values in `.env`, then run `php artisan config:clear` |
+    | `Vite manifest not found` | Run `npm run dev` locally, or `npm run build` on the server |
+    | `The stream or file ... could not be opened` | Give the web server write access to `storage` and `bootstrap/cache` |
+
+    ## Questions & answers
+
+    ### Why is `.env` not committed to Git?
+    It holds passwords and keys that are different on each machine. Commit `.env.example` with empty values instead.
+
+    ### What is Artisan?
+    Laravel's command-line tool. `php artisan list` shows every command: creating files, running migrations, clearing caches and more.
+
+    ### What is the difference between `migrate` and `migrate:fresh`?
+    `migrate` runs only new migrations. `migrate:fresh` drops every table and runs all migrations again, so it deletes your data. Use it only on your own machine.
+
+    ### Blade or a separate front end?
+    Blade is fastest for admin panels and server-rendered pages. For a rich app I build a Laravel API with a Next.js, Remix or Nuxt front end.
+
+    ### I changed `.env` but nothing happens. Why?
+    The config is probably cached. Run `php artisan config:clear`, or `php artisan optimize:clear` to clear every cache.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="laravel-blade"
+    data-title="Blade templates and components"
+    data-tech="Laravel"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="blade, views, components"
+    data-summary="Layouts with components, passing data to views, loops, forms and the errors that show up first.">
+    ## What it is
+
+    Blade is Laravel's template language. Files end in `.blade.php` and live in `resources/views`.
+
+    ## Pass data to a view
+
+    ```php app/Http/Controllers/PostController.php
+    public function index()
+    {
+        return view('posts.index', [
+            'posts' => Post::latest()->paginate(10),
+        ]);
+    }
+    ```
+
+    `posts.index` means the file `resources/views/posts/index.blade.php`.
+
+    ## A layout as a component
+
+    ```php resources/views/components/layout.blade.php
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <title>{{ $title ?? 'My app' }}</title>
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <\/head>
+    <body>
+        {{ $slot }}
+    <\/body>
+    <\/html>
+    ```
+
+    ```php resources/views/posts/index.blade.php
+    <x-layout title="Posts">
+        @forelse ($posts as $post)
+            <h2>{{ $post->title }}</h2>
+        @empty
+            <p>No posts yet.</p>
+        @endforelse
+
+        {{ $posts->links() }}
+    </x-layout>
+    ```
+
+    ## Forms
+
+    ```php resources/views/posts/edit.blade.php
+    <form method="POST" action="{{ route('posts.update', $post) }}">
+        @csrf
+        @method('PUT')
+        <input name="title" value="{{ old('title', $post->title) }}">
+        @error('title') <p class="error">{{ $message }}</p> @enderror
+        <button>Save</button>
+    </form>
+    ```
+
+    ## Cheat sheet
+
+    | Blade | Does |
+    |---|---|
+    | `{{ $x }}` | Print, HTML-escaped (safe) |
+    | `{!! $x !!}` | Print raw HTML (only for trusted content) |
+    | `@if / @elseif / @else / @endif` | Conditions |
+    | `@foreach / @forelse` | Loops (`@forelse` has an `@empty` part) |
+    | `@auth / @guest` | Show only to logged-in or logged-out users |
+    | `@include('partials.nav')` | Insert another view |
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `419 Page Expired` | The form is missing `@csrf`, or the session expired |
+    | `View [posts.index] not found` | Check the file path and the `.blade.php` extension |
+    | `Undefined variable $posts` | The controller did not pass it to `view()` |
+
+    ## Questions & answers
+
+    ### Components or `@include`?
+    Components for reusable pieces that take props and slots (layouts, buttons, cards). `@include` for simple partials.
+
+    ### Is `{{ }}` enough to stop XSS?
+    For normal text, yes, it escapes HTML. Only `{!! !!}` prints raw HTML, so never use it with user input.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="laravel-api"
+    data-title="Building a REST API with Laravel and Sanctum"
+    data-tech="Laravel"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="api, sanctum, json, validation"
+    data-summary="API routes, token login with Sanctum, validation, JSON resources and testing with curl.">
+    ## What it is
+
+    A JSON API that a Next.js, Nuxt or mobile front end can call. Laravel Sanctum issues simple API tokens.
+
+    ## Setup
+
+    ```bash
+    php artisan install:api      # adds routes/api.php and Laravel Sanctum
+    php artisan migrate
+    ```
+
+    Add the `HasApiTokens` trait to the `User` model:
+
+    ```php app/Models/User.php
+    use Laravel\Sanctum\HasApiTokens;
+
+    class User extends Authenticatable
+    {
+        use HasApiTokens, HasFactory, Notifiable;
+    }
+    ```
+
+    ## Routes and controller
+
+    ```bash
+    php artisan make:controller Api/PostController --api --model=Post
+    php artisan make:resource PostResource
+    ```
+
+    ```php routes/api.php
+    use App\Http\Controllers\Api\AuthController;
+    use App\Http\Controllers\Api\PostController;
+
+    Route::post('/login', [AuthController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::apiResource('posts', PostController::class);
+    });
+    ```
+
+    Routes in `routes/api.php` get the `/api` prefix, so this is `/api/posts`.
+
+    ```php app/Http/Controllers/Api/PostController.php
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:200'],
+            'body'  => ['required', 'string'],
+        ]);
+
+        $post = $request->user()->posts()->create($data);
+
+        return (new PostResource($post))->response()->setStatusCode(201);
+    }
+    ```
+
+    ## Issuing a token
+
+    ```php app/Http/Controllers/Api/AuthController.php
+    public function login(Request $request)
+    {
+        $request->validate(['email' => 'required|email', 'password' => 'required']);
+
+        $user = User::where('email', $request->email)->first();
+        if (! $user || ! Hash::check($request->password, $user->password)) {
+            return response()->json(['message' => 'Invalid credentials'], 401);
+        }
+
+        return ['token' => $user->createToken('api')->plainTextToken];
+    }
+    ```
+
+    ## Test it with curl
+
+    ```bash
+    curl -X POST http://127.0.0.1:8000/api/login \
+      -H "Accept: application/json" \
+      -d email=me@example.com -d password=secret
+
+    curl http://127.0.0.1:8000/api/posts \
+      -H "Accept: application/json" \
+      -H "Authorization: Bearer YOUR_TOKEN"
+    ```
+
+    ## Status codes I use
+
+    | Code | When |
+    |---|---|
+    | 200 | OK |
+    | 201 | Created |
+    | 204 | Deleted, nothing to return |
+    | 401 | Not logged in / bad token |
+    | 403 | Logged in but not allowed |
+    | 404 | Not found |
+    | 422 | Validation failed (Laravel does this for you) |
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Redirects to a login page instead of returning 401 | Send the `Accept: application/json` header |
+    | Browser shows a CORS error | Run `php artisan config:publish cors` and set allowed origins in `config/cors.php` |
+    | `405 Method Not Allowed` | Wrong HTTP method for that route; check `php artisan route:list` |
+
+    ## Questions & answers
+
+    ### Sanctum or Passport?
+    Sanctum for your own front ends and mobile apps. Passport only when you need full OAuth2, for example letting other companies' apps log in with your accounts.
+
+    ### Why use API Resources?
+    They control exactly which fields are returned, so adding a column to the database never leaks it to the API by accident.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="laravel-deploy"
+    data-title="Deploying Laravel with Nginx and PHP-FPM"
+    data-tech="Laravel"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="deploy, nginx, php-fpm, queues, cron"
+    data-summary="Putting a Laravel app on a VPS: production settings, the Nginx config, permissions, queues and the scheduler.">
+    ## Prepare the code on the server
+
+    ```bash
+    cd /var/www
+    git clone https://github.com/you/my-app.git
+    cd my-app
+
+    composer install --no-dev --optimize-autoloader
+    cp .env.example .env
+    php artisan key:generate
+    ```
+
+    Production values in `.env`:
+
+    ```env .env
+    APP_ENV=production
+    APP_DEBUG=false
+    APP_URL=https://example.com
+    ```
+
+    ```bash
+    php artisan migrate --force
+    npm ci && npm run build
+    php artisan storage:link
+    php artisan optimize          # caches config, routes and views
+
+    sudo chown -R www-data:www-data storage bootstrap/cache
+    ```
+
+    ## Nginx config
+
+    The web root must be Laravel's `public/` folder, never the project folder.
+
+    ```nginx /etc/nginx/sites-available/my-app
+    server {
+        listen 80;
+        server_name example.com;
+        root /var/www/my-app/public;
+        index index.php;
+        charset utf-8;
+
+        location / {
+            try_files $uri $uri/ /index.php?$query_string;
+        }
+
+        location ~ \.php$ {
+            fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
+            fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+            include fastcgi_params;
+        }
+
+        location ~ /\.(?!well-known).* {
+            deny all;
+        }
+    }
+    ```
+
+    ```bash
+    sudo ln -s /etc/nginx/sites-available/my-app /etc/nginx/sites-enabled/
+    sudo nginx -t && sudo systemctl reload nginx
+    ```
+
+    ## Scheduler and queues
+
+    ```bash
+    # crontab -e  (runs Laravel's scheduler every minute)
+    * * * * * cd /var/www/my-app && php artisan schedule:run >> /dev/null 2>&1
+    ```
+
+    For queues, keep `php artisan queue:work` running with Supervisor (or PM2), and run `php artisan queue:restart` after each deploy.
+
+    ## Deploying an update
+
+    ```bash
+    php artisan down
+    git pull
+    composer install --no-dev --optimize-autoloader
+    php artisan migrate --force
+    npm ci && npm run build
+    php artisan optimize
+    php artisan queue:restart
+    php artisan up
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | Blank `500 Server Error` | Read `storage/logs/laravel.log` |
+    | Home page works, other pages give 404 | The `try_files` line is missing |
+    | `502 Bad Gateway` | The PHP-FPM socket path is wrong; check `ls /var/run/php/` |
+    | Uploaded images return 404 | Run `php artisan storage:link` |
+    | `.env` changes ignored | Run `php artisan optimize:clear`, then `optimize` again |
+
+    ## Questions & answers
+
+    ### Why `APP_DEBUG=false`?
+    With debug on, error pages show your code, paths and environment values to anyone.
+
+    ### What does `php artisan optimize` do?
+    It caches config, routes and views so each request does less work. Run it again after every deploy.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="mysql-essentials"
+    data-title="MySQL essentials for app developers"
+    data-tech="Database"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="mysql, sql, indexes, backup"
+    data-summary="Creating a database and user, the queries I use most, indexes, backups and the errors behind most connection problems.">
+    ## Create a database and a user
+
+    Never let an app connect as `root`. Give each app its own user:
+
+    ```sql
+    CREATE DATABASE my_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'my_app'@'localhost' IDENTIFIED BY 'a-strong-password';
+    GRANT ALL PRIVILEGES ON my_app.* TO 'my_app'@'localhost';
+    FLUSH PRIVILEGES;
+    ```
+
+    On a fresh Ubuntu server, run `sudo mysql_secure_installation` first.
+
+    ## Queries I use most
+
+    ```sql
+    SELECT id, title FROM posts WHERE status = 'published' ORDER BY created_at DESC LIMIT 10;
+
+    SELECT p.title, u.name
+    FROM posts p
+    JOIN users u ON u.id = p.user_id;
+
+    SELECT status, COUNT(*) AS total FROM posts GROUP BY status;
+
+    UPDATE posts SET status = 'draft' WHERE id = 5;
+    DELETE FROM posts WHERE id = 5;
+    ```
+
+    > **Warning:** Always write the `WHERE` before running `UPDATE` or `DELETE`. Without it every row changes.
+
+    ## Indexes
+
+    Add an index on columns you filter, join or sort by often:
+
+    ```sql
+    CREATE INDEX posts_status_created_at_index ON posts (status, created_at);
+    EXPLAIN SELECT * FROM posts WHERE status = 'published' ORDER BY created_at DESC;
+    ```
+
+    `EXPLAIN` shows whether MySQL uses an index or scans the whole table.
+
+    ## Backup and restore
+
+    ```bash
+    mysqldump -u my_app -p my_app > backup.sql
+    mysql -u my_app -p my_app < backup.sql
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `1045 Access denied for user` | Wrong user or password, or the user was created for a different host |
+    | `2002 Connection refused` | MySQL is not running, or the host/port is wrong (`sudo systemctl status mysql`) |
+    | `1071 Specified key was too long` | Old MySQL with utf8mb4; in Laravel add `Schema::defaultStringLength(191)` |
+    | `1452 Cannot add or update a child row` | A foreign key points to a row that does not exist |
+
+    ## Questions & answers
+
+    ### Why `utf8mb4` and not `utf8`?
+    MySQL's old `utf8` cannot store emoji and some characters. `utf8mb4` is real UTF-8.
+
+    ### Should I index every column?
+    No. Indexes speed up reads but slow down writes and use space. Index what your queries actually filter and sort on.
+
+    ### MySQL or PostgreSQL?
+    Both are excellent. I use MySQL because most of my hosting supports it out of the box.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="react-basics"
+    data-title="React: components, state and effects"
+    data-tech="React"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="react, hooks, jsx, vite"
+    data-summary="Starting a React app with Vite, then components, props, useState, useEffect, lists and forms, plus the errors every beginner meets.">
+    ## What it is
+
+    React is a JavaScript library for building interfaces out of **components**: functions that return what the screen should look like. When data (state) changes, React updates the page for you. Next.js and Remix are built on top of it.
+
+    ## Create a project
+
+    ```bash
+    npm create vite@latest my-app -- --template react-ts
+    cd my-app
+    npm install
+    npm run dev        # http://localhost:5173
+    ```
+
+    For a full app with routing and server rendering, start with Next.js or React Router instead (see those notes).
+
+    ## Components and props
+
+    ```tsx src/components/ProjectCard.tsx
+    type Props = { title: string; tags: string[] };
+
+    export default function ProjectCard({ title, tags }: Props) {
+      return (
+        <article className="card">
+          <h3>{title}</h3>
+          <ul>
+            {tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+        </article>
+      );
+    }
+    ```
+
+    ```tsx src/App.tsx
+    import ProjectCard from "./components/ProjectCard";
+
+    export default function App() {
+      return <ProjectCard title="PasteHub" tags={["Laravel", "MySQL"]} />;
+    }
+    ```
+
+    JSX uses `className` instead of `class`, and `{ }` to put JavaScript inside markup.
+
+    ## State with useState
+
+    ```tsx src/components/Counter.tsx
+    import { useState } from "react";
+
+    export default function Counter() {
+      const [count, setCount] = useState(0);
+      return <button onClick={() => setCount((c) => c + 1)}>Clicked {count} times</button>;
+    }
+    ```
+
+    Never change state directly (`count++`); always call the setter so React re-renders.
+
+    ## Loading data with useEffect
+
+    ```tsx src/components/Posts.tsx
+    import { useEffect, useState } from "react";
+
+    type Post = { id: number; title: string };
+
+    export default function Posts() {
+      const [posts, setPosts] = useState<Post[]>([]);
+      const [error, setError] = useState("");
+
+      useEffect(() => {
+        const controller = new AbortController();
+        fetch("/api/posts", { signal: controller.signal })
+          .then((res) => res.json())
+          .then(setPosts)
+          .catch((err) => { if (err.name !== "AbortError") setError("Could not load posts"); });
+        return () => controller.abort(); // cleanup when the component goes away
+      }, []); // [] = run once after the first render
+
+      if (error) return <p>{error}</p>;
+      return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;
+    }
+    ```
+
+    ## Forms
+
+    ```tsx src/components/ContactForm.tsx
+    import { useState, type FormEvent } from "react";
+
+    export default function ContactForm() {
+      const [email, setEmail] = useState("");
+
+      function handleSubmit(e: FormEvent) {
+        e.preventDefault(); // stop the page from reloading
+        console.log("Send", email);
+      }
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" />
+          <button>Send</button>
+        </form>
+      );
+    }
+    ```
+
+    ## Hooks I use most
+
+    | Hook | Use it for |
+    |---|---|
+    | `useState` | Values that change and should update the screen |
+    | `useEffect` | Talking to the outside world: fetching, timers, subscriptions |
+    | `useRef` | A DOM element, or a value that changes without re-rendering |
+    | `useMemo` | Caching an expensive calculation |
+    | `useContext` | Sharing data (theme, logged-in user) without passing props down every level |
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `Each child in a list should have a unique "key" prop` | Add a stable `key` (an id, not the array index if items move) |
+    | `Too many re-renders` | You called a setter during render, e.g. `onClick={setCount(1)}`; use `onClick={() => setCount(1)}` |
+    | `useEffect` runs in a loop | It sets state that is in its own dependency array; fix the dependencies |
+    | `Objects are not valid as a React child` | You rendered an object; render one of its fields instead |
+    | State looks "one step behind" | Setters update on the next render; use the updater form `setCount((c) => c + 1)` |
+    | Effect runs twice in development | That is `StrictMode` checking your cleanup; it runs once in production |
+
+    ## Questions & answers
+
+    ### Plain React or Next.js?
+    Plain React (with Vite) for widgets and apps behind a login where SEO doesn't matter. Next.js when you need routing, server rendering or SEO out of the box.
+
+    ### Should I fetch data in useEffect?
+    It's fine for learning and small apps. Bigger apps use a data library like TanStack Query, or the framework's own loaders (Next.js server components, Remix loaders).
+
+    ### What about class components?
+    You'll see them in old code. New code uses function components and hooks.
+
+    ### How do I share state between two components?
+    Move the state up to their closest common parent and pass it down as props. For app-wide data, use context or a small store library.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="nextjs-setup"
+    data-title="Starting a Next.js app"
+    data-tech="Next.js"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="react, app router, typescript"
+    data-summary="Creating a Next.js app with the App Router: routing by folders, server and client components, environment variables and builds.">
+    ## What it is
+
+    Next.js is a React framework. It handles routing from folders, server rendering, API routes and production builds.
+
+    ## Requirements
+
+    - A current LTS version of Node.js (check the Next.js docs for the minimum)
+    - npm, pnpm or yarn
+
+    ## Create the app
+
+    ```bash
+    npx create-next-app@latest my-app
+    ```
+
+    The installer asks a few questions. My usual answers:
+
+    | Question | Answer |
+    |---|---|
+    | TypeScript | Yes |
+    | ESLint | Yes |
+    | Tailwind CSS | Yes |
+    | `src/` directory | No |
+    | App Router | Yes |
+
+    Then start it:
+
+    ```bash
+    cd my-app
+    npm run dev
+    ```
+
+    Open http://localhost:3000 in the browser.
+
+    ## How routing works
+
+    Each folder inside `app/` is a route, and its `page.tsx` is what the route shows.
+
+    | File | URL |
+    |---|---|
+    | `app/page.tsx` | `/` |
+    | `app/about/page.tsx` | `/about` |
+    | `app/blog/[slug]/page.tsx` | `/blog/any-post` |
+    | `app/layout.tsx` | Wraps every page (header, fonts) |
+
+    ```tsx app/about/page.tsx
+    export default function AboutPage() {
+      return <h1>About me</h1>;
+    }
+    ```
+
+    ## Server and client components
+
+    Components in `app/` are **server components** by default: they run on the server and can fetch data directly. Add `"use client"` at the top of a file when the component needs state, effects or browser events.
+
+    ```tsx app/counter.tsx
+    "use client";
+    import { useState } from "react";
+
+    export default function Counter() {
+      const [count, setCount] = useState(0);
+      return <button onClick={() => setCount(count + 1)}>{count}</button>;
+    }
+    ```
+
+    ## Environment variables
+
+    Put them in `.env.local`, which is not committed. Only variables that start with `NEXT_PUBLIC_` are sent to the browser.
+
+    ```env .env.local
+    DATABASE_URL=mysql://user:pass@localhost:3306/app
+    NEXT_PUBLIC_SITE_NAME=My app
+    ```
+
+    ## Build for production
+
+    ```bash
+    npm run build
+    npm start        # serves the build on port 3000
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `You're importing a component that needs useState` | Add `"use client"` to the top of that file |
+    | `Hydration failed` | The server and browser rendered different HTML. Avoid `Date.now()`, `Math.random()` or `window` during render |
+    | An env variable is `undefined` in the browser | Prefix it with `NEXT_PUBLIC_` and restart `npm run dev` |
+    | `Module not found` | Check the import path and the `@/` alias in `tsconfig.json` |
+
+    ## Questions & answers
+
+    ### App Router or Pages Router?
+    App Router for new projects. The Pages Router still works and you will see it in older code.
+
+    ### Where should I fetch data?
+    In server components, with `fetch` or a database client directly. Fetch in the browser only for data that changes after the page has loaded.
+
+    ### Does Next.js replace my Laravel back end?
+    It can for simple APIs. For bigger apps I keep Laravel as the API and use Next.js for the front end.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="remix-setup"
+    data-title="Remix: loaders, actions and forms"
+    data-tech="Remix"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="react, remix, react router"
+    data-summary="How a Remix app loads data on the server, handles form posts with actions, and where React Router v7 fits in.">
+    ## What it is
+
+    Remix is a React framework built around web basics: each route loads its data on the server (`loader`) and handles form submissions (`action`). Its ideas now continue as **React Router v7** (framework mode), so new projects can start there.
+
+    ## Create a project
+
+    ```bash
+    # React Router v7 (the successor of Remix)
+    npx create-react-router@latest my-app
+
+    # Remix v2
+    npx create-remix@latest my-app
+
+    cd my-app
+    npm run dev          # http://localhost:5173
+    ```
+
+    ## Loader, action and Form in one route
+
+    ```tsx app/routes/posts._index.tsx
+    import type { ActionFunctionArgs } from "@remix-run/node";
+    import { json } from "@remix-run/node";
+    import { Form, useLoaderData } from "@remix-run/react";
+
+    // runs on the server for GET requests
+    export async function loader() {
+      const posts = await getPosts();
+      return json({ posts });
+    }
+
+    // runs on the server when the form is submitted
+    export async function action({ request }: ActionFunctionArgs) {
+      const form = await request.formData();
+      await createPost(String(form.get("title")));
+      return null; // the loader runs again, so the list updates
+    }
+
+    export default function Posts() {
+      const { posts } = useLoaderData<typeof loader>();
+      return (
+        <>
+          <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>
+          <Form method="post">
+            <input name="title" />
+            <button>Add</button>
+          </Form>
+        </>
+      );
+    }
+    ```
+
+    ## Route file names (Remix v2)
+
+    | File | URL |
+    |---|---|
+    | `app/routes/_index.tsx` | `/` |
+    | `app/routes/about.tsx` | `/about` |
+    | `app/routes/posts._index.tsx` | `/posts` |
+    | `app/routes/posts.$id.tsx` | `/posts/123` (`params.id`) |
+
+    ## Build and run
+
+    ```bash
+    npm run build
+    npm start        # production server, port 3000 by default
+    ```
+
+    On a VPS I run `npm start` with PM2 behind Nginx (see the Nginx + PM2 note).
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Data is `undefined` in the component | The route has no `loader`, or it does not return the value |
+    | Form reloads the whole page | Use Remix's `<Form>`, not a plain `<form>`, for client-side navigation |
+    | Code using `window` crashes | It runs on the server too; move it into `useEffect` |
+
+    ## Questions & answers
+
+    ### Remix or Next.js?
+    Both are good. Remix keeps things close to plain HTML forms and HTTP; Next.js has a bigger ecosystem. I use whichever the project already uses.
+
+    ### Do I need an API for Remix?
+    Not always. Loaders and actions can talk to the database directly. With a Laravel back end, they call the Laravel API instead.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="vue-basics"
+    data-title="Vue: components, reactivity and templates"
+    data-tech="Vue"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="vue 3, composition api, script setup"
+    data-summary="Starting a Vue 3 app, single-file components with script setup, ref and computed, template directives, props and events.">
+    ## What it is
+
+    Vue is a JavaScript framework for building interfaces. Each component lives in one `.vue` file with its template, logic and styles together. Nuxt is built on top of it.
+
+    ## Create a project
+
+    ```bash
+    npm create vue@latest my-app     # asks about TypeScript, router, Pinia…
+    cd my-app
+    npm install
+    npm run dev                      # http://localhost:5173
+    ```
+
+    ## A single-file component
+
+    ```html src/components/Counter.vue
+    <script setup lang="ts">
+    import { ref, computed } from 'vue'
+
+    const count = ref(0)                         // reactive value
+    const double = computed(() => count.value * 2)
+
+    function increment() {
+      count.value++                              // .value in script…
+    }
+    <\/script>
+
+    <template>
+      <\!-- …but not in the template -->
+      <button @click="increment">Clicked {{ count }} times ({{ double }})</button>
+    </template>
+
+    <style scoped>
+    button { padding: 8px 16px; }
+    </style>
+    ```
+
+    `scoped` styles apply only to this component.
+
+    ## Template directives
+
+    | Directive | Does |
+    |---|---|
+    | `{{ value }}` | Print a value (HTML-escaped) |
+    | `v-if / v-else-if / v-else` | Show or remove an element |
+    | `v-show` | Hide with CSS (good for things toggled often) |
+    | `v-for="item in items" :key="item.id"` | Repeat an element |
+    | `:href="url"` | Bind an attribute (short for `v-bind:href`) |
+    | `@click="save"` | Listen to an event (short for `v-on:click`) |
+    | `v-model="email"` | Two-way binding for inputs |
+
+    ## Props, events and loading data
+
+    ```html src/components/PostList.vue
+    <script setup lang="ts">
+    import { ref, onMounted } from 'vue'
+
+    type Post = { id: number; title: string }
+
+    const props = defineProps<{ limit: number }>()
+    const emit = defineEmits<{ select: [id: number] }>()
+
+    const posts = ref<Post[]>([])
+    const loading = ref(true)
+
+    onMounted(async () => {
+      const res = await fetch(`/api/posts?limit=${props.limit}`)
+      posts.value = await res.json()
+      loading.value = false
+    })
+    <\/script>
+
+    <template>
+      <p v-if="loading">Loading…</p>
+      <ul v-else>
+        <li v-for="post in posts" :key="post.id" @click="emit('select', post.id)">
+          {{ post.title }}
+        </li>
+      </ul>
+    </template>
+    ```
+
+    Using it from a parent:
+
+    ```html src/App.vue
+    <script setup lang="ts">
+    import PostList from './components/PostList.vue'
+
+    function open(id: number) {
+      console.log('open post', id)
+    }
+    <\/script>
+
+    <template>
+      <PostList :limit="5" @select="open" />
+    </template>
+    ```
+
+    ## Reacting to changes
+
+    ```ts
+    import { ref, watch } from 'vue'
+
+    const search = ref('')
+    watch(search, (value) => {
+      console.log('search changed to', value)   // e.g. fetch new results
+    })
+    ```
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Value doesn't update / prints `[object Object]` | In `<script>`, read and write `ref`s with `.value` |
+    | `Failed to resolve component` | Import the component in `<script setup>` (Nuxt imports automatically, plain Vue doesn't) |
+    | `Avoid mutating a prop directly` | Props are read-only; emit an event and let the parent change it |
+    | Warning about missing `key` in `v-for` | Add `:key` with a unique id |
+    | Lost reactivity after destructuring | Destructuring a `reactive()` object breaks it; use `toRefs()` or keep `ref`s |
+
+    ## Questions & answers
+
+    ### Options API or Composition API?
+    Composition API with `<script setup>` for new code: less boilerplate and better TypeScript support. The Options API (`data()`, `methods`) still works and appears in older projects.
+
+    ### `ref` or `reactive`?
+    I use `ref` for almost everything: it works for any value type and is harder to break. `reactive` only for objects I never destructure.
+
+    ### Vue or React?
+    Similar ideas. Vue's templates feel closer to HTML; React is plain JavaScript with JSX and has a bigger ecosystem. I pick what the project or team already uses.
+
+    ### Where do I keep shared state?
+    Pinia, Vue's official store. For one or two shared values, a composable with a `ref` is enough.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="nuxt-setup"
+    data-title="Starting a Nuxt app"
+    data-tech="Nuxt"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="vue, nuxt, ssr"
+    data-summary="Creating a Nuxt app: file-based pages, auto-imports, useFetch, server API routes and runtime config.">
+    ## What it is
+
+    Nuxt is the Vue framework: routing from files, server rendering, auto-imported components and a built-in server for API routes.
+
+    ## Create the app
+
+    ```bash
+    npm create nuxt@latest my-app     # older docs: npx nuxi@latest init my-app
+    cd my-app
+    npm run dev                       # http://localhost:3000
+    ```
+
+    ## Pages
+
+    Create a `pages/` folder and show it from `app.vue`:
+
+    ```html app.vue
+    <template>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </template>
+    ```
+
+    | File | URL |
+    |---|---|
+    | `pages/index.vue` | `/` |
+    | `pages/about.vue` | `/about` |
+    | `pages/posts/[id].vue` | `/posts/123` |
+
+    Components in `components/` and composables in `composables/` are imported automatically.
+
+    ## Fetching data
+
+    ```html pages/index.vue
+    <script setup lang="ts">
+    const { data: posts, pending, error } = await useFetch('/api/posts')
+    <\/script>
+
+    <template>
+      <p v-if="pending">Loading…</p>
+      <ul v-else>
+        <li v-for="post in posts" :key="post.id">{{ post.title }}</li>
+      </ul>
+    </template>
+    ```
+
+    ## Server API routes
+
+    ```ts server/api/posts.get.ts
+    export default defineEventHandler(async () => {
+      return [{ id: 1, title: 'Hello Nuxt' }]
+    })
+    ```
+
+    ## Runtime config and env
+
+    ```ts nuxt.config.ts
+    export default defineNuxtConfig({
+      runtimeConfig: {
+        apiSecret: '',                 // server only, set with NUXT_API_SECRET
+        public: { apiBase: '/api' },   // browser too, set with NUXT_PUBLIC_API_BASE
+      },
+    })
+    ```
+
+    Read it with `useRuntimeConfig()`.
+
+    ## Build and run
+
+    ```bash
+    npm run build
+    node .output/server/index.mjs     # or run this with PM2
+    ```
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | `Hydration ... mismatch` | Server and browser rendered different HTML; wrap browser-only parts in `<ClientOnly>` |
+    | A component is not found | It must be in `components/`, and its name follows the file name |
+    | Env value not picked up | Use the `NUXT_` / `NUXT_PUBLIC_` prefix matching the `runtimeConfig` key |
+
+    ## Questions & answers
+
+    ### `useFetch` or `$fetch`?
+    `useFetch` in page setup: it runs on the server and doesn't fetch twice. `$fetch` inside event handlers like button clicks.
+
+    ### Nuxt or Next.js?
+    Same idea, different UI library: Nuxt for Vue, Next.js for React.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="tailwind-setup"
+    data-title="Tailwind CSS setup and habits"
+    data-tech="Frontend"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="css, tailwind, vite"
+    data-summary="Adding Tailwind CSS v4 to a Vite project, custom theme colors, and the mistake that makes classes disappear.">
+    ## What it is
+
+    Tailwind is a CSS framework of small utility classes (`flex`, `p-4`, `text-lg`) that you combine in your HTML instead of writing CSS files.
+
+    ## Setup with Vite (Tailwind v4)
+
+    ```bash
+    npm install tailwindcss @tailwindcss/vite
+    ```
+
+    ```ts vite.config.ts
+    import { defineConfig } from 'vite'
+    import tailwindcss from '@tailwindcss/vite'
+
+    export default defineConfig({
+      plugins: [tailwindcss()],
+    })
+    ```
+
+    ```css src/style.css
+    @import "tailwindcss";
+
+    @theme {
+      --color-brand: #c8f65d;    /* creates bg-brand, text-brand, border-brand… */
+      --font-display: "Space Grotesk", sans-serif;
+    }
+    ```
+
+    Next.js and Laravel starter kits can set Tailwind up for you during installation.
+
+    ## Example
+
+    ```html
+    <button class="rounded-full bg-brand px-6 py-3 font-semibold text-black hover:bg-white md:px-8">
+      Get in touch
+    </button>
+    ```
+
+    `md:` applies from the medium breakpoint up, `hover:` on hover, `dark:` in dark mode.
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | No styles at all | The CSS file with `@import "tailwindcss"` is not imported in the app |
+    | Some classes don't work | Class names built from strings like `bg-${color}-500` can't be detected; write full class names |
+    | Old tutorial uses `tailwind.config.js` | That is Tailwind v3; v4 puts the theme in CSS with `@theme` |
+
+    ## Questions & answers
+
+    ### Doesn't it make HTML messy?
+    A bit. Extract repeated parts into components (React, Vue, Blade) rather than long class lists everywhere.
+
+    ### Does unused CSS end up in production?
+    No. Tailwind only generates the classes it finds in your files.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="vite-basics"
+    data-title="Vite basics"
+    data-tech="Frontend"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="vite, build, env"
+    data-summary="Creating a Vite project, environment variables, a dev proxy to your API, and fixing blank pages after deploy.">
+    ## What it is
+
+    Vite is a fast dev server and build tool for front-end code. Laravel, Remix, Nuxt and plain JavaScript projects all use it.
+
+    ## Create and run
+
+    ```bash
+    npm create vite@latest my-app     # pick vanilla, react, vue…
+    cd my-app
+    npm install
+    npm run dev        # http://localhost:5173
+    npm run build      # output in dist/
+    npm run preview    # test the build locally
+    ```
+
+    ## Environment variables
+
+    Only variables starting with `VITE_` reach your code:
+
+    ```env .env
+    VITE_API_URL=http://localhost:8000/api
+    ```
+
+    ```js src/api.js
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/posts`)
+    ```
+
+    ## Proxy API calls during development
+
+    ```js vite.config.js
+    export default {
+      server: {
+        proxy: {
+          '/api': 'http://localhost:8000',   // avoids CORS while developing
+        },
+      },
+    }
+    ```
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Blank page after deploying to a subfolder | Set `base: '/subfolder/'` in `vite.config.js` |
+    | 404 when refreshing a page of a single-page app | Make the server send `index.html` for unknown paths |
+    | Env variable is `undefined` | Add the `VITE_` prefix and restart the dev server |
+
+    ## Questions & answers
+
+    ### Why is Vite so fast in development?
+    It serves your files as native ES modules and only transforms what the browser asks for, instead of bundling everything first.
+
+    ### Do I commit `dist/`?
+    Usually no. Build it on the server or in CI.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="threejs-first-scene"
+    data-title="Three.js: your first 3D scene"
+    data-tech="Frontend"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="3d, webgl, three.js, games"
+    data-summary="Scene, camera, renderer and an animation loop, plus the performance habits I learned building a 3D runner game.">
+    ## What it is
+
+    Three.js draws 3D graphics in the browser with WebGL. I used it for Dusk Dash, a 3D endless runner.
+
+    ## Setup
+
+    ```bash
+    npm create vite@latest my-3d -- --template vanilla
+    cd my-3d
+    npm install three
+    ```
+
+    ## A spinning cube
+
+    ```js src/main.js
+    import * as THREE from 'three'
+
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100)
+    camera.position.set(0, 1.5, 4)
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true })
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setSize(innerWidth, innerHeight)
+    document.body.appendChild(renderer.domElement)
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4))
+    const sun = new THREE.DirectionalLight(0xffffff, 1.5)
+    sun.position.set(3, 5, 2)
+    scene.add(sun)
+
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial({ color: 0xc8f65d })
+    )
+    scene.add(cube)
+
+    const clock = new THREE.Clock()
+    renderer.setAnimationLoop(() => {
+      const dt = clock.getDelta()          // seconds since last frame
+      cube.rotation.y += dt
+      renderer.render(scene, camera)
+    })
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight
+      camera.updateProjectionMatrix()
+      renderer.setSize(innerWidth, innerHeight)
+    })
+    ```
+
+    ## Performance habits
+
+    - Cap the pixel ratio at 2; phones with 3x screens get slow otherwise.
+    - Reuse geometries and materials instead of creating new ones every frame.
+    - Move objects using the time since the last frame (`dt`), so speed is the same at 30 and 120 FPS.
+    - Remove objects you no longer need and call `.dispose()` on their geometry and material.
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Black screen | `MeshStandardMaterial` needs a light, or the camera is inside the object |
+    | Stretched image after resize | Update `camera.aspect` and call `updateProjectionMatrix()` |
+    | Gets slower over time | Objects are created but never removed or disposed |
+
+    ## Questions & answers
+
+    ### How does an endless runner work?
+    The player barely moves forward. The world moves toward the camera, and road pieces that pass behind the camera are moved back to the front and reused.
+
+    ### Do I need a game engine?
+    Not for a small game. Three.js plus a little code for input and collisions was enough for Dusk Dash.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="capacitor-android"
+    data-title="Turning a web app into an Android app with Capacitor"
+    data-tech="Mobile"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="android, capacitor, mobile"
+    data-summary="Wrapping a Vite web app as an Android app, syncing changes, and building a release bundle for Google Play.">
+    ## What it is
+
+    Capacitor puts your web app inside a native Android (or iOS) app, and gives JavaScript access to native features through plugins. That is how Dusk Dash runs on Android.
+
+    ## Requirements
+
+    - A working web app that builds to a folder (Vite builds to `dist/`)
+    - Android Studio, with an Android SDK installed
+
+    ## Setup
+
+    ```bash
+    npm install @capacitor/core
+    npm install -D @capacitor/cli
+    npx cap init                      # app name and id, e.g. com.example.duskdash
+
+    npm install @capacitor/android
+    npm run build
+    npx cap add android
+    ```
+
+    Make sure `webDir` points to your build folder:
+
+    ```ts capacitor.config.ts
+    import type { CapacitorConfig } from '@capacitor/cli'
+
+    const config: CapacitorConfig = {
+      appId: 'com.example.duskdash',
+      appName: 'Dusk Dash',
+      webDir: 'dist',
+    }
+
+    export default config
+    ```
+
+    ## Every time you change the web code
+
+    ```bash
+    npm run build
+    npx cap sync          # copies the build into the Android project
+    npx cap open android  # then press Run in Android Studio
+    ```
+
+    ## Release build
+
+    In Android Studio: **Build → Generate Signed Bundle / APK → Android App Bundle**. Keep the keystore file and its passwords safe; you need the same keystore for every future update.
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | White screen in the app | `webDir` is wrong or you forgot `npm run build` before `npx cap sync` |
+    | Changes don't show up | Run `npx cap sync` after every build |
+    | Assets not loading | Use relative asset paths; in Vite try `base: './'` |
+
+    ## Questions & answers
+
+    ### Is it a real native app?
+    It is a native app that shows your web code in a WebView. For most apps and simple games, users can't tell.
+
+    ### Capacitor or React Native?
+    Capacitor when you already have a web app and want to reuse it. React Native when you are building a mobile-first app from scratch.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="nginx-pm2-deploy"
+    data-title="Deploying a Node app with Nginx and PM2"
+    data-tech="Infrastructure"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="vps, nginx, pm2, ssl"
+    data-summary="Running a Next.js, Remix or Nuxt app on an Ubuntu VPS: PM2 keeps it alive, Nginx serves it on your domain with HTTPS.">
+    ## What it is
+
+    PM2 keeps a Node.js app running and restarts it if it crashes. Nginx sits in front: it receives requests on ports 80 and 443 and passes them to the app. I use this setup for Next.js, Remix and Nuxt apps on a VPS.
+
+    ## Requirements
+
+    - An Ubuntu VPS with SSH access
+    - A domain that points to the server's IP address
+    - Node.js installed on the server
+
+    ## 1. Build and start the app with PM2
+
+    ```bash
+    git clone https://github.com/you/my-app.git
+    cd my-app
+    npm ci
+    npm run build
+
+    sudo npm install -g pm2
+    pm2 start npm --name my-app -- start
+    pm2 save
+    pm2 startup     # prints a command: run it so apps start after a reboot
+    ```
+
+    ## 2. Point Nginx to the app
+
+    ```nginx /etc/nginx/sites-available/my-app
+    server {
+        listen 80;
+        server_name example.com www.example.com;
+
+        location / {
+            proxy_pass http://127.0.0.1:3000;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+    ```
+
+    Enable the site and reload Nginx:
+
+    ```bash
+    sudo ln -s /etc/nginx/sites-available/my-app /etc/nginx/sites-enabled/
+    sudo nginx -t                 # always test the config first
+    sudo systemctl reload nginx
+    ```
+
+    ## 3. Add HTTPS
+
+    ```bash
+    sudo apt install certbot python3-certbot-nginx
+    sudo certbot --nginx -d example.com -d www.example.com
+    ```
+
+    > **Note:** If the domain goes through Cloudflare's proxy, set the SSL/TLS mode to **Full (strict)** once the certificate is installed.
+
+    ## Updating the app
+
+    ```bash
+    cd my-app
+    git pull
+    npm ci
+    npm run build
+    pm2 reload my-app
+    ```
+
+    ## Useful commands
+
+    | Command | What it does |
+    |---|---|
+    | `pm2 list` | Show running apps |
+    | `pm2 logs my-app` | Live logs |
+    | `pm2 restart my-app` | Restart the app |
+    | `sudo tail -f /var/log/nginx/error.log` | Nginx errors |
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `502 Bad Gateway` | The app is not running, or runs on a different port. Check `pm2 list` and the `proxy_pass` port |
+    | `413 Request Entity Too Large` | Add `client_max_body_size 20M;` inside the `server` block |
+    | `nginx: [emerg] unexpected ...` | A syntax error. `sudo nginx -t` shows the line |
+    | The site works on the IP but not the domain | DNS has not updated yet, or `server_name` does not match |
+
+    ## Questions & answers
+
+    ### Why not run the app on port 80 directly?
+    Nginx handles HTTPS, compression, static files and several sites on one server. The app only listens on a local port.
+
+    ### `pm2 restart` or `pm2 reload`?
+    `reload` restarts without downtime when the app runs in cluster mode. In the default fork mode it behaves like `restart`. Either is fine for small apps.
+
+    ### Does this work for Laravel?
+    Laravel runs through PHP-FPM instead of PM2. Nginx passes `.php` requests to PHP-FPM with `fastcgi_pass`, and the site root points to Laravel's `public/` folder.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="aapanel-vps"
+    data-title="Running sites on a VPS with aaPanel"
+    data-tech="Infrastructure"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="aapanel, vps, laravel, ssl"
+    data-summary="Installing aaPanel, adding a Laravel site with the right root and rewrite rules, SSL, and the disabled PHP functions that break Composer.">
+    ## What it is
+
+    aaPanel is a free web control panel for a Linux VPS. It installs and manages Nginx, MySQL, PHP, SSL certificates, cron jobs and Node apps from a browser.
+
+    ## Install
+
+    1. Start a fresh Ubuntu or Debian VPS and log in over SSH.
+    2. Copy the install command for your system from aaPanel's official website and run it.
+    3. At the end it prints the panel URL, username and password. Save them.
+    4. Open the panel port in your cloud provider's firewall if the page doesn't load.
+    5. In the panel, install the stack it suggests: **Nginx, MySQL, PHP** (pick your PHP version).
+
+    > **Tip:** Change the default panel port and username in **Settings**, and turn on two-step login.
+
+    ## Add a Laravel site
+
+    1. **Website → Add site**: enter the domain, choose the PHP version, create a database.
+    2. Upload or `git clone` the project into the site folder.
+    3. In the site settings, **Site directory → Running directory**: set it to `/public`.
+    4. **URL rewrite**: choose the `laravel5` template (it adds the `try_files` rule).
+    5. **SSL → Let's Encrypt**: issue a certificate and turn on **Force HTTPS**.
+    6. Run the usual commands in the terminal:
+
+    ```bash
+    composer install --no-dev --optimize-autoloader
+    php artisan key:generate
+    php artisan migrate --force
+    php artisan storage:link
+    php artisan optimize
+    ```
+
+    ## Node apps (Next.js, Remix, Nuxt)
+
+    Use the panel's Node project / PM2 manager to start the app on a local port, then map the domain to it (reverse proxy). It is the same idea as the Nginx + PM2 note, with buttons.
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | Composer or Artisan fails with `putenv()` / `proc_open()` disabled | **App Store → PHP → Settings → Disabled functions**: remove `putenv`, `proc_open`, `symlink` (only what you need) |
+    | Every page except home is 404 | URL rewrite is not set to the Laravel template |
+    | Shows a directory listing or the wrong page | Running directory is not `/public` |
+    | `open_basedir` restriction error | Turn off the anti-XSS / open_basedir option for that site, or add the path |
+
+    ## Questions & answers
+
+    ### aaPanel or setting up Nginx by hand?
+    aaPanel is faster for many small sites and for people who prefer a UI. By hand gives full control and teaches you what the panel does.
+
+    ### Where are the logs?
+    In each site's settings (**Logs** tab), plus Laravel's own `storage/logs/laravel.log`.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="cpanel-deploy"
+    data-title="Deploying on cPanel shared hosting"
+    data-tech="Infrastructure"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="cpanel, shared hosting, laravel"
+    data-summary="Getting a Laravel app working on cPanel: document root, databases with prefixed names, PHP version, cron and Node apps.">
+    ## What it is
+
+    cPanel is the control panel most shared hosting uses. There is no root access, so a few things work differently from a VPS.
+
+    ## Laravel on cPanel
+
+    1. **Select PHP Version** / **MultiPHP Manager**: pick a PHP version your Laravel version supports, and enable needed extensions.
+    2. Upload the project to a folder next to `public_html`, e.g. `/home/USER/my-app` (not inside it).
+    3. **Domains**: set the domain's document root to `/home/USER/my-app/public`.
+    4. **MySQL Database Wizard**: create the database and user, and give the user **All privileges**.
+    5. Open **Terminal** (if your host enables it) and run:
+
+    ```bash
+    cd ~/my-app
+    composer install --no-dev --optimize-autoloader
+    php artisan key:generate
+    php artisan migrate --force
+    php artisan optimize
+    ```
+
+    The database and user names get your account prefix:
+
+    ```env .env
+    DB_DATABASE=cpuser_myapp
+    DB_USERNAME=cpuser_myapp
+    DB_PASSWORD=the-password-you-set
+    ```
+
+    ## Scheduler
+
+    **Cron Jobs → Add new**, every minute:
+
+    ```bash
+    cd /home/USER/my-app && php artisan schedule:run >> /dev/null 2>&1
+    ```
+
+    ## Node.js apps
+
+    Many hosts offer **Setup Node.js App**: choose the Node version, app root and startup file, then install packages from that screen. If your host doesn't have it, use a VPS for Node apps.
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | `Access denied for user` | Forgot the account prefix, or the user was not added to the database |
+    | `500 Internal Server Error` | Wrong PHP version or missing extension; check **Errors** and `storage/logs` |
+    | The whole project is public | The document root points to the project folder instead of `public/` |
+    | `composer: command not found` | Ask the host, or upload the `vendor/` folder built locally with the same PHP version |
+
+    ## Questions & answers
+
+    ### Can I run queues on shared hosting?
+    Not a long-running worker. Use `QUEUE_CONNECTION=sync`, or run `queue:work --stop-when-empty` from a cron job.
+
+    ### When should I move to a VPS?
+    When you need long-running processes, Node apps, more control, or the site outgrows the shared resources.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="cloudflare-setup"
+    data-title="Putting a site behind Cloudflare"
+    data-tech="Infrastructure"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="cloudflare, dns, ssl, cdn"
+    data-summary="Moving DNS to Cloudflare, the right SSL mode, caching, real visitor IPs, and what errors 521, 522 and 525 mean.">
+    ## What it is
+
+    Cloudflare sits in front of your server: it manages DNS, hides the server's IP, caches static files, adds HTTPS and blocks a lot of bad traffic.
+
+    ## Setup
+
+    1. Add the site in Cloudflare and let it scan the existing DNS records.
+    2. Change the domain's **nameservers** at your registrar to the two Cloudflare gives you.
+    3. Check the DNS records:
+
+    | Type | Name | Content | Proxy |
+    |---|---|---|---|
+    | A | `@` | your server IP | Proxied (orange cloud) |
+    | CNAME | `www` | `example.com` | Proxied |
+
+    4. **SSL/TLS → Overview**: choose **Full (strict)**. The server needs a valid certificate (Let's Encrypt or a Cloudflare Origin Certificate).
+    5. **SSL/TLS → Edge Certificates**: turn on **Always Use HTTPS**.
+
+    > **Warning:** Avoid **Flexible** mode. Cloudflare then talks to your server over plain HTTP, and if the server also redirects to HTTPS you get a redirect loop.
+
+    ## Real visitor IPs
+
+    Behind the proxy, your server sees Cloudflare's IPs. Cloudflare sends the visitor's IP in the `CF-Connecting-IP` header. In Laravel, trust the proxies so `$request->ip()` is correct; in Nginx use the `real_ip` module with Cloudflare's published IP ranges.
+
+    ## After a deploy
+
+    **Caching → Configuration → Purge Cache** if old CSS or JS is still shown.
+
+    ## Error codes
+
+    | Code | Meaning | Fix |
+    |---|---|---|
+    | 521 | Web server is down | Start Nginx / the app; check the firewall allows Cloudflare |
+    | 522 | Connection timed out | Server not reachable on 80/443, or overloaded |
+    | 525 | SSL handshake failed | No valid HTTPS on the server while in Full mode |
+    | 526 | Invalid SSL certificate | Expired or self-signed certificate in Full (strict) mode |
+    | Too many redirects | Redirect loop | Switch from Flexible to Full (strict) |
+
+    ## Questions & answers
+
+    ### Grey cloud or orange cloud?
+    Orange (proxied) for websites. Grey (DNS only) for things that must reach the server directly, like mail records or SSH hostnames.
+
+    ### Does Cloudflare cache my HTML?
+    Not by default. It caches static files like images, CSS and JS. Caching HTML needs a cache rule.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="railway-deploy"
+    data-title="Deploying to Railway"
+    data-tech="Infrastructure"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="railway, paas, deploy"
+    data-summary="Shipping an app and a database to Railway from GitHub or the CLI, with environment variables and a public domain.">
+    ## What it is
+
+    Railway is a hosting platform: connect a repository and it builds and runs the app, with databases you add in a click. No server to manage.
+
+    ## Deploy from GitHub
+
+    1. **New Project → Deploy from GitHub repo**, pick the repository.
+    2. Railway detects the language and builds it. Each push to the main branch deploys again.
+    3. **Settings → Networking → Generate Domain** to get a public URL, or add your own domain.
+
+    ## Or with the CLI
+
+    ```bash
+    npm install -g @railway/cli
+    railway login
+    railway init       # create or link a project
+    railway up         # deploy the current folder
+    railway logs
+    ```
+
+    ## Add a database
+
+    **New → Database → MySQL** (or PostgreSQL). In your app's **Variables**, reference the database's values instead of copying them:
+
+    ```env Variables
+    DATABASE_URL=${{MySQL.MYSQL_URL}}
+    ```
+
+    ## The app must use Railway's port
+
+    ```js server.js
+    const port = process.env.PORT || 3000
+    app.listen(port, '0.0.0.0')
+    ```
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | `Application failed to respond` | The app does not listen on `PORT`, or only on `127.0.0.1` |
+    | Build fails on the Node version | Set `"engines": { "node": "20.x" }` in `package.json` |
+    | Works locally, crashes on Railway | A variable is missing in the **Variables** tab |
+
+    ## Questions & answers
+
+    ### Railway or a VPS?
+    Railway for quick deploys and small projects without server work. A VPS when you want full control or lower cost for many apps.
+
+    ### Can I run Laravel on Railway?
+    Yes. Set the build and start commands for PHP, add a MySQL service and run migrations as part of the deploy.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="docker-compose"
+    data-title="Docker Compose for local development"
+    data-tech="Docker"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="containers, compose, mysql"
+    data-summary="Running an app and its database together with one file, plus the everyday commands and the mistakes I made first.">
+    ## What it is
+
+    Docker runs an app and its services (database, cache) in containers, so the setup is the same on every machine. Docker Compose starts several containers from one file.
+
+    ## Words to know
+
+    | Word | Meaning |
+    |---|---|
+    | Image | A template: operating system, runtime and your code |
+    | Container | A running copy of an image |
+    | Volume | Storage that survives when a container is removed |
+    | Service | One container defined in `compose.yaml` |
+
+    ## Requirements
+
+    Docker Desktop on Windows or macOS, or Docker Engine on Linux.
+
+    ```bash
+    docker --version
+    docker compose version
+    ```
+
+    ## Example: a Node app with MySQL
+
+    ```dockerfile Dockerfile
+    FROM node:20-alpine
+    WORKDIR /app
+    COPY package*.json ./
+    RUN npm ci
+    COPY . .
+    EXPOSE 3000
+    CMD ["npm", "run", "dev"]
+    ```
+
+    ```yaml compose.yaml
+    services:
+      app:
+        build: .
+        ports:
+          - "3000:3000"
+        environment:
+          DATABASE_URL: mysql://app:secret@db:3306/app
+        depends_on:
+          - db
+        volumes:
+          - .:/app
+          - /app/node_modules
+
+      db:
+        image: mysql:8.0
+        environment:
+          MYSQL_DATABASE: app
+          MYSQL_USER: app
+          MYSQL_PASSWORD: secret
+          MYSQL_ROOT_PASSWORD: secret
+        ports:
+          - "3306:3306"
+        volumes:
+          - db-data:/var/lib/mysql
+
+    volumes:
+      db-data:
+    ```
+
+    ## Everyday commands
+
+    ```bash
+    docker compose up -d          # start in the background
+    docker compose ps             # what is running
+    docker compose logs -f app    # follow the logs of one service
+    docker compose exec app sh    # open a shell inside the container
+    docker compose down           # stop and remove the containers
+    docker compose down -v        # ...and delete volumes (database data!)
+    docker compose up -d --build  # rebuild after changing the Dockerfile
+    ```
+
+    > **Warning:** `docker compose down -v` deletes the database volume. Only use it when you want a clean start.
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `port is already allocated` | Something else uses that port. Stop it, or change the left number, e.g. `"3307:3306"` |
+    | The app cannot reach the database at `localhost` | Inside Compose, use the service name as the host: `db`, not `localhost` |
+    | The app is not reachable from the browser | The app must listen on `0.0.0.0`, not only `127.0.0.1` |
+    | The database data is gone | It was not stored on a volume, or `down -v` was used |
+
+    ## Questions & answers
+
+    ### `compose.yaml` or `docker-compose.yml`?
+    Both work. `compose.yaml` is the current default name, and the `version:` line at the top is no longer needed.
+
+    ### Why does `depends_on` not wait for MySQL to be ready?
+    It only waits for the container to start. Add a `healthcheck` to the database and use `condition: service_healthy`, or retry the connection in the app.
+
+    ### Should I use Docker in production too?
+    It works well for consistency. For small VPS projects I sometimes run apps directly with PM2 and Nginx instead. Both are valid.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="python-basics"
+    data-title="Python for scripts and workers"
+    data-tech="Python"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="python, venv, pip, scripts"
+    data-summary="Virtual environments, installing packages, a small HTTP script, and running a Python worker in the background.">
+    ## What it is
+
+    I use Python for scripts and background workers, for example the worker behind my site cloner. It is quick to write and has a library for almost everything.
+
+    ## Virtual environment first
+
+    Each project gets its own environment so packages don't clash:
+
+    ```bash
+    python -m venv .venv
+
+    # activate it
+    source .venv/bin/activate        # macOS / Linux
+    .venv\Scripts\activate           # Windows
+
+    pip install requests
+    pip freeze > requirements.txt    # save versions
+    pip install -r requirements.txt  # install on another machine
+    ```
+
+    Add `.venv/` to `.gitignore`.
+
+    ## A small script
+
+    ```python fetch_page.py
+    import sys
+    import requests
+
+    def main(url: str) -> None:
+        res = requests.get(url, timeout=15, headers={"User-Agent": "my-script/1.0"})
+        res.raise_for_status()          # error on 4xx / 5xx
+        with open("page.html", "w", encoding="utf-8") as f:
+            f.write(res.text)
+        print(f"Saved {len(res.text)} characters from {url}")
+
+    if __name__ == "__main__":
+        main(sys.argv[1])
+    ```
+
+    ```bash
+    python fetch_page.py https://example.com
+    ```
+
+    ## Run a worker in the background
+
+    ```bash
+    pm2 start worker.py --interpreter .venv/bin/python --name worker
+    pm2 logs worker
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `'python' is not recognized` (Windows) | Use `py`, or tick "Add Python to PATH" when installing |
+    | `ModuleNotFoundError` | The virtual environment is not activated, or the package isn't installed in it |
+    | `externally-managed-environment` (Ubuntu) | Don't install with system pip; use a virtual environment |
+
+    ## Questions & answers
+
+    ### `pip` or `python -m pip`?
+    `python -m pip` always uses the Python you are running, which avoids installing into the wrong one.
+
+    ### How do I keep a script running after I close SSH?
+    Run it with PM2, systemd or Supervisor, not with a plain `python` command in the terminal.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="telegram-bot"
+    data-title="Building a Telegram bot"
+    data-tech="Bots"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="telegram, bot api, webhook, laravel"
+    data-summary="Creating a bot with BotFather, sending messages, and receiving updates with a secure webhook in Laravel.">
+    ## What it is
+
+    The Telegram Bot API is plain HTTPS: you call `https://api.telegram.org/bot<TOKEN>/<method>`. I use bots for notifications and small admin tools.
+
+    ## 1. Create the bot
+
+    Open Telegram, message **@BotFather**, send `/newbot`, choose a name and a username ending in `bot`. BotFather replies with a **token**. Keep it secret.
+
+    ## 2. Test it
+
+    ```bash
+    TOKEN=123456:ABC-your-token
+
+    curl https://api.telegram.org/bot$TOKEN/getMe
+
+    # send your bot a message in Telegram, then find your chat id:
+    curl https://api.telegram.org/bot$TOKEN/getUpdates
+
+    curl -X POST https://api.telegram.org/bot$TOKEN/sendMessage \
+      -d chat_id=YOUR_CHAT_ID -d text="Hello from my server"
+    ```
+
+    ## 3. Receive messages with a webhook (Laravel)
+
+    ```env .env
+    TELEGRAM_TOKEN=123456:ABC-your-token
+    TELEGRAM_SECRET=a-long-random-string
+    ```
+
+    ```php config/services.php
+    'telegram' => [
+        'token' => env('TELEGRAM_TOKEN'),
+        'secret' => env('TELEGRAM_SECRET'),
+    ],
+    ```
+
+    ```php routes/api.php
+    use Illuminate\Http\Request;
+    use Illuminate\Support\Facades\Http;
+
+    Route::post('/telegram/webhook', function (Request $request) {
+        // only accept requests that Telegram signs with our secret
+        abort_unless(
+            $request->header('X-Telegram-Bot-Api-Secret-Token') === config('services.telegram.secret'),
+            403
+        );
+
+        $chatId = $request->input('message.chat.id');
+        $text = $request->input('message.text', '');
+
+        if ($chatId) {
+            Http::post('https://api.telegram.org/bot'.config('services.telegram.token').'/sendMessage', [
+                'chat_id' => $chatId,
+                'text' => "You said: {$text}",
+            ]);
+        }
+
+        return response()->noContent();
+    });
+    ```
+
+    Tell Telegram where to send updates (the URL must be HTTPS):
+
+    ```bash
+    curl https://api.telegram.org/bot$TOKEN/setWebhook \
+      -d url=https://example.com/api/telegram/webhook \
+      -d secret_token=a-long-random-string
+
+    curl https://api.telegram.org/bot$TOKEN/getWebhookInfo   # check for errors
+    ```
+
+    ## Common errors
+
+    | Problem | Fix |
+    |---|---|
+    | `401 Unauthorized` | Wrong token |
+    | `Conflict: can't use getUpdates method while webhook is active` | Call `deleteWebhook` first, or stop using `getUpdates` |
+    | Bot ignores group messages | Privacy mode is on: BotFather → `/setprivacy` → Disable, or mention the bot |
+    | Webhook never arrives | Check `getWebhookInfo`; the URL must be public HTTPS with a valid certificate |
+
+    ## Questions & answers
+
+    ### Webhook or polling?
+    Webhook on a server with HTTPS: instant and no loop to keep alive. Polling with `getUpdates` is simpler for local testing.
+
+    ### Why put the route in `routes/api.php`?
+    API routes don't use CSRF protection, which would otherwise reject Telegram's POST requests.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="git-workflow"
+    data-title="Everyday Git workflow"
+    data-tech="Git"
+    data-level="Beginner"
+    data-date="2026-12-11"
+    data-tags="git, github, branches"
+    data-summary="First-time setup, the daily commands, branches, undoing mistakes safely and connecting to GitHub with SSH.">
+    ## First-time setup
+
+    ```bash
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+    git config --global init.defaultBranch main
+    ```
+
+    ## Start a repository and push to GitHub
+
+    ```bash
+    git init
+    git add .
+    git commit -m "Initial commit"
+    git remote add origin git@github.com:you/my-app.git
+    git push -u origin main
+    ```
+
+    ## Daily loop
+
+    ```bash
+    git pull                          # get the latest
+    git switch -c feature/login       # new branch for the work
+    # ...edit files...
+    git status                        # what changed
+    git add -p                        # stage piece by piece, review as you go
+    git commit -m "Add login form"
+    git push -u origin feature/login  # then open a pull request
+    ```
+
+    ## Undoing things
+
+    | I want to… | Command |
+    |---|---|
+    | Throw away changes in a file | `git restore file.php` |
+    | Unstage a file | `git restore --staged file.php` |
+    | Fix the last commit message | `git commit --amend` (before pushing) |
+    | Undo the last commit, keep the changes | `git reset --soft HEAD~1` (before pushing) |
+    | Undo a commit that is already pushed | `git revert <commit-hash>` |
+
+    ## SSH key for GitHub
+
+    ```bash
+    ssh-keygen -t ed25519 -C "you@example.com"
+    cat ~/.ssh/id_ed25519.pub        # paste into GitHub → Settings → SSH keys
+    ssh -T git@github.com            # test
+    ```
+
+    ## Common errors
+
+    | Error | Fix |
+    |---|---|
+    | `rejected ... (fetch first)` | Someone pushed first: `git pull --rebase`, then push |
+    | `CONFLICT (content)` | Open the file, keep the right lines between `<<<<<<<` and `>>>>>>>`, then `git add` and continue |
+    | `Permission denied (publickey)` | The SSH key isn't added to GitHub or the agent |
+
+    ## Questions & answers
+
+    ### Merge or rebase?
+    Rebase my own branch on `main` to keep history clean; merge pull requests into `main`. Never rebase commits other people already pulled.
+
+    ### What should never be committed?
+    `.env`, keys and passwords, `vendor/`, `node_modules/` and build output. List them in `.gitignore`.
+  </script>
+
+  <script type="text/markdown" data-note
+    data-slug="rag-basics"
+    data-title="How RAG works (retrieval-augmented generation)"
+    data-tech="AI"
+    data-level="Intermediate"
+    data-date="2026-12-11"
+    data-tags="ai, rag, embeddings, chatbot"
+    data-summary="The idea behind my support chatbot: index a site's content, find the relevant parts for each question, and let the AI answer only from them.">
+    ## What it is
+
+    A language model alone doesn't know a website's shipping policy or prices, and may invent an answer. **RAG** fixes that: first *retrieve* the relevant pieces of your own content, then let the model *generate* an answer from those pieces only.
+
+    ## The pipeline
+
+    | Step | What happens |
+    |---|---|
+    | 1. Collect | Crawl or export the site's pages, FAQs and docs |
+    | 2. Chunk | Split text into pieces of a few paragraphs, with a small overlap |
+    | 3. Embed | Turn each chunk into a vector (a list of numbers) with an embedding model |
+    | 4. Store | Save chunks and vectors (MySQL/JSON for small sites, a vector database or pgvector for large) |
+    | 5. Retrieve | Embed the visitor's question, find the most similar chunks |
+    | 6. Generate | Send the question plus those chunks to the model, with strict instructions |
+
+    ## Finding similar chunks
+
+    For a small site, comparing vectors in PHP is fast enough:
+
+    ```php app/Support/Similarity.php
+    function cosine(array $a, array $b): float
+    {
+        $dot = $na = $nb = 0.0;
+        foreach ($a as $i => $v) {
+            $dot += $v * $b[$i];
+            $na  += $v * $v;
+            $nb  += $b[$i] * $b[$i];
+        }
+        return $dot / (sqrt($na) * sqrt($nb));
+    }
+
+    // score every chunk against the question and keep the best 4
+    $top = collect($chunks)
+        ->map(fn ($c) => [$c, cosine($questionVector, $c->embedding)])
+        ->sortByDesc(fn ($pair) => $pair[1])
+        ->take(4);
+    ```
+
+    ## The prompt
+
+    ```text prompt
+    You are the support assistant for this website.
+    Answer using ONLY the context below.
+    If the answer is not in the context, say you don't know and suggest contacting support.
+
+    Context:
+    {top chunks, each with its page URL}
+
+    Question: {visitor question}
+    ```
+
+    ## Common problems
+
+    | Problem | Fix |
+    |---|---|
+    | Makes things up | Stricter prompt, fewer but better chunks, show the source link with each answer |
+    | Outdated answers | Re-index pages when the content changes |
+    | Misses obvious answers | Chunks too big or too small; try a few hundred words with overlap |
+    | Slow or expensive | Cache embeddings; only embed new or changed chunks |
+
+    ## Questions & answers
+
+    ### Why not just put the whole website into the prompt?
+    It gets slow and expensive, and models pay less attention to the right part in very long input. Retrieval sends only what matters.
+
+    ### Do I need a vector database?
+    Not for a small site with a few thousand chunks. Start simple; move to a vector database when search gets slow.
+  </script>
+
+  <script src="notes-app.js"></script>
+</body>
+</html>
