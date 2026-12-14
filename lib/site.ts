@@ -58,7 +58,7 @@ export const EXPERIENCE = [
     role: 'Web Developer',
     org: 'Caltech Innovation Work',
     points: [
-      'Build client-facing web products, gaming platforms and internal tools end to end.',
+      'Build client-facing web products, platforms and internal tools end to end.',
       'Write Laravel APIs and admin panels; build front ends in Remix, Next.js and Nuxt.',
       'Deploy and run apps on aaPanel VPS, Railway and cPanel behind Nginx and Cloudflare.',
     ],
