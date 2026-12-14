@@ -48,7 +48,7 @@ export function About() {
               and deploy everything myself — on aaPanel VPS, Railway, cPanel, behind Nginx and Cloudflare.
             </Reveal>
             <Reveal as="p" index={1} className="mb-5 text-[17px] text-muted">
-              Outside of work I build my own products: SaaS tools, AI-powered platforms and even a mobile 3D game.
+              Outside of work, I design and build my own software products, including TaskFlow, a comprehensive project and team management platform; Mini Shop, a Telegram-integrated e-commerce system; and HShark VPN, an Android networking application. My personal projects reflect my passion for full-stack development, system architecture, automation, and building scalable solutions that solve real-world problems.
             </Reveal>
             <Reveal as="ul" index={2} className="mt-8 border-t border-line">
               {FACTS.map((f) => (
