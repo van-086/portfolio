@@ -183,9 +183,16 @@ export function Hero() {
           <span className="-ml-1.5 animate-[blink_.9s_steps(1)_infinite] text-accent">|</span>
         </p>
 
-        <p data-hero-in="" className={cn(heroIn, 'mt-5 max-w-[600px] text-[clamp(17px,1.6vw,19px)] text-muted')} style={inDelay(2)}>
-          Hi, I&apos;m Sovan — a Web developer at Caltech Innovation Work. I design and ship Laravel back ends,
-          Next.js, Remix and Nuxt front ends, and the servers they run on.
+        <p
+          data-hero-in=""
+          className={cn(heroIn, 'mt-5 max-w-[600px] text-[clamp(17px,1.6vw,19px)] text-muted')}
+          style={inDelay(2)}
+        >
+          Hi, I&apos;m Sovan — a Web Developer at Caltech Innovation Work.
+          I design, develop, and deploy Laravel backends and modern frontends
+          using Next.js, Remix, and Nuxt. I also manage server infrastructure,
+          configure production environments, and handle application deployments,
+          ensuring reliable, secure, and scalable web applications.
         </p>
 
         <div data-hero-in="" className={cn(heroIn, 'mt-11 flex flex-wrap gap-3.5')} style={inDelay(3)}>
