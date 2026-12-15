@@ -53,28 +53,57 @@ export const PROCESS = [
 ];
 
 export const EXPERIENCE = [
+{
+  date: '2026 — Present',
+  role: 'Web Developer',
+  org: 'Caltech Innovation Work',
+  points: [
+    'Design, develop, and maintain client-facing web applications, business platforms, and internal management systems.',
+    'Develop scalable backend systems, RESTful APIs, and administrative dashboards using PHP and Laravel.',
+    'Build modern, responsive, and user-friendly interfaces using Next.js, Remix, Nuxt, and Tailwind CSS.',
+    'Design and manage relational databases, optimize SQL queries, and maintain data integrity.',
+    'Deploy and maintain web applications on VPS, aaPanel, Railway, and cPanel hosting environments.',
+    'Configure Nginx, Cloudflare, DNS records, domains, subdomains, and SSL certificates.',
+    'Manage production and staging environments, application configurations, and deployment workflows.',
+    'Work with Docker, Linux servers, SSH, and command-line tools for application infrastructure management.',
+    'Manage source code, feature branches, pull requests, and collaborative development workflows using Git.',
+    'Troubleshoot application bugs, server issues, and production deployment errors.',
+    'Improve application performance, security, responsiveness, and overall user experience.',
+    'Translate Figma designs into functional, responsive interfaces with dark and light theme support.',
+    'Collaborate with developers, designers, and project managers to deliver business requirements.',
+    'Maintain existing applications, implement new features, and improve code quality and maintainability.',
+  ],
+},
+{
+  date: '2025 — 2026',
+  role: 'Transaction Banking Intern',
+  org: 'CIMB Bank',
+  points: [
+    'Worked in the Transaction Banking division, supporting daily banking operations and financial transactions.',
+    'Assisted customers with banking services, transaction inquiries, and payment-related issues.',
+    'Developed an understanding of digital banking platforms, cash management, and payment processing.',
+    'Supported transaction monitoring, documentation, and operational reporting.',
+    'Gained knowledge of banking procedures, financial security, and regulatory compliance.',
+    'Collaborated with internal teams to resolve customer issues and improve operational efficiency.',
+    'Developed analytical thinking, problem-solving, communication, and customer service skills.',
+    'Gained professional experience in the banking and financial services industry.',
+  ],
+},
   {
-    date: '2026 — Now',
-    role: 'Web Developer',
-    org: 'Caltech Innovation Work',
-    points: [
-      'Build client-facing web products, platforms and internal tools end to end.',
-      'Write Laravel APIs and admin panels; build front ends in Remix, Next.js and Nuxt.',
-      'Deploy and run apps on aaPanel VPS, Railway and cPanel behind Nginx and Cloudflare.',
-    ],
-  },
-  {
-    date: '2025 — 2026',
-    role: 'Transaction Banking',
-    org: 'CIMB Bank',
-    points: ['I work in the transaction banking division, handling various financial transactions and customer inquiries.'],
-  },
-  {
-    date: '2024 — 2025',
-    role: 'Major Web Programming',
-    org: 'PasserellesNumeriques Cambodia',
-    points: ['I studied 2 years of web programming and developed skills in various technologies.'],
-  },
+  date: '2024 — 2025',
+  role: 'Major in Web Programming',
+  org: 'Passerelles Numériques Cambodia (PNC)',
+  points: [
+    'Completed a two-year intensive training program in web programming and software development.',
+    'Developed strong foundations in front-end and back-end web development.',
+    'Gained practical experience with HTML, CSS, JavaScript, PHP, Laravel, and MySQL.',
+    'Learned database design, RESTful API development, and object-oriented programming (OOP).',
+    'Built responsive web applications and worked on collaborative software development projects.',
+    'Developed skills in Git, GitHub, debugging, testing, and application deployment.',
+    'Improved problem-solving, communication, teamwork, and project management skills.',
+    'Gained experience in professional working environments and Agile development methodologies.',
+  ],
+},
 ];
 
 export const FAQS = [

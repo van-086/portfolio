@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t border-line-soft py-7 text-[13px] text-dim">
       <div className="container-page flex flex-wrap items-center justify-between gap-4">
         <span>
-          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Sovan. Built with Next.js &amp; Tailwind CSS.
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Sovan. Web Developer &amp; DevOps Engineer.
         </span>
         <a
           href="#top"
