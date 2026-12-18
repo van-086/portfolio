@@ -19,7 +19,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const note = getNote((await params).slug);
-  return note ? { title: `${note.title} · Notes · Sovan`, description: note.summary } : {};
+  if (!note) return {};
+  const url = `/notes/${note.slug}`;
+  return {
+    title: `${note.title} · Notes · Sovan Souern`,
+    description: note.summary,
+    keywords: note.tags,
+    alternates: { canonical: url },
+    openGraph: { type: 'article', url, title: note.title, description: note.summary, publishedTime: note.date || undefined, authors: ['Sovan Souern'] },
+  };
 }
 
 const metaLabel = 'block font-mono text-[10.5px] tracking-[.1em] text-dim uppercase';

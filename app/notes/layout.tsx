@@ -5,8 +5,10 @@ import { ScrollProgress } from '@/components/ScrollProgress';
 import { getAllNotes, getTechs } from '@/lib/notes';
 
 export const metadata: Metadata = {
-  title: 'Notes · Sovan',
-  description: 'Sovan’s learning notes: setup guides, notes and Q&A for Laravel, Next.js, Nginx, Docker and more.',
+  title: 'Notes · Sovan Souern',
+  description: 'Sovan Souern’s learning notes: setup guides, notes and Q&A for Laravel, Next.js, Nginx, Docker and more.',
+  alternates: { canonical: '/notes' },
+  openGraph: { url: '/notes', title: 'Notes · Sovan Souern' },
 };
 
 export default function NotesLayout({ children }: { children: ReactNode }) {
