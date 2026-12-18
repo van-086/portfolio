@@ -6,7 +6,7 @@ export const EMAIL = 'souernsovan7@gmail.com';
 
 // Public address of the site, used for the sitemap, canonical links and share previews.
 // Can be overridden with NEXT_PUBLIC_SITE_URL (e.g. for a preview deploy).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio.configforge.online').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://configforge.online').replace(/\/$/, '');
 export const FULL_NAME = 'Sovan Souern';
 export const SITE_DESCRIPTION =
   'Sovan Souern is a full-stack web developer in Phnom Penh, Cambodia, building Laravel back ends, Next.js, Remix and Nuxt front ends, and the servers they run on.';

@@ -6,3 +6,22 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# configforge.online is the main address; send everything else there (301 = permanent, keeps Google rankings)
+[[redirects]]
+  from = "https://portfolio.configforge.online/*"
+  to = "https://configforge.online/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.configforge.online/*"
+  to = "https://configforge.online/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://stunning-nasturtium-a385b5.netlify.app/*"
+  to = "https://configforge.online/:splat"
+  status = 301
+  force = true
