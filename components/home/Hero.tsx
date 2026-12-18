@@ -188,7 +188,8 @@ export function Hero() {
           className={cn(heroIn, 'mt-5 max-w-[600px] text-[clamp(17px,1.6vw,19px)] text-muted')}
           style={inDelay(2)}
         >
-          Hi, I&apos;m Sovan — a Web Developer at Caltech Innovation Work.
+          Hi, I&apos;m Sovan Souern — a full-stack web developer in Phnom Penh, Cambodia,
+          working at Caltech Innovation Work.
           I design, develop, and deploy Laravel backends and modern frontends
           using Next.js, Remix, and Nuxt. I also manage server infrastructure,
           configure production environments, and handle application deployments,
