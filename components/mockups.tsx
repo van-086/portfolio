@@ -20,7 +20,6 @@ const Win = ({ className = '', style, children }: { className?: string; style: C
 
 const LockIcon = () => <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
 const ChatIcon = () => <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>;
-const PlayIcon = () => <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>;
 
 /* PasteHub: protected paste with password prompt */
 function PasteHub() {
@@ -104,34 +103,6 @@ function Chatbot() {
   );
 }
 
-/* Dusk Dash: level menu + gameplay phones */
-function DuskDash() {
-  return (
-    <>
-      <div className="mk-phone mk-phone--back" style={{ left: '21%', top: '15%' }}>
-        <div className="mk-screen mk-screen--menu">
-          <small className="mk-app">Dusk Dash</small>
-          <b className="mk-ptitle">Levels</b>
-          <span className="mk-row">Canyon run <i>★★★</i></span>
-          <span className="mk-row">Neon city <i>★★☆</i></span>
-          <span className="mk-row">Night desert <i>★☆☆</i></span>
-          <span className="mk-row is-locked">Sky bridge <i>Locked</i></span>
-          <span className="mk-btn">Play</span>
-        </div>
-      </div>
-      <div className="mk-phone mk-phone--front" style={{ left: '47%', top: '11%' }}>
-        <div className="mk-screen mk-game">
-          <span className="mk-sun" /><span className="mk-hills" /><span className="mk-road" /><span className="mk-lane" />
-          <span className="mk-obst" style={{ left: '30%', top: '66%' }} />
-          <span className="mk-obst" style={{ left: '57%', top: '55%', scale: '.65' }} />
-          <span className="mk-player" />
-          <div className="mk-hud"><span>Score<b>12,480</b></span><span>Best<b>18,920</b></span></div>
-        </div>
-      </div>
-    </>
-  );
-}
-
 /* Site cloner: Next.js UI in front, Python worker log behind */
 function Cloner() {
   return (
@@ -161,28 +132,41 @@ function Cloner() {
   );
 }
 
-/* AI video generator: prompt + rendering preview */
-function Video() {
+/* Mini Shop: Telegram Mini App on a phone, admin orders behind */
+function Shop() {
+  const items = [['Iced latte', '$2.50', '#C98A5B'], ['Matcha', '$3.00', '#7FB069'], ['Croissant', '$1.80', '#E0B15C'], ['Cheesecake', '$3.50', '#E8C4A8']];
   return (
-    <Win style={{ left: '7%', top: '12%', width: '86%', height: '70%' }}>
-      <Bar title="studio / new video" right="Credits · 240" />
-      <div className="mk-pad mk-video">
-        <div className="mk-vleft">
-          <div className="mk-over">Text to video</div>
-          <div className="mk-h">New generation</div>
-          <div className="mk-prompt-box">A slow drone shot over a misty rice field at sunrise, warm light, cinematic.</div>
-          <div className="mk-opts"><span>5 s</span><span>16:9</span><span>Luma</span></div>
-          <span className="mk-btn">Generate · 10 credits</span>
-        </div>
-        <div className="mk-vright">
-          <div className="mk-frame">
-            <span className="mk-field" /><span className="mk-play"><PlayIcon /></span><span className="mk-rec">● Rendering 64%</span>
+    <>
+      <Win style={{ left: '6%', top: '12%', width: '60%', height: '66%' }}>
+        <Bar title="minishop / admin / orders" />
+        <div className="mk-pad">
+          <div className="mk-over">Orders / today</div>
+          <div className="mk-h">New orders <span className="mk-badge">● 3 via Telegram</span></div>
+          <div className="mk-orders">
+            <span className="is-new"><b>#1042</b>Dara · 3 items<i>$7.80</i></span>
+            <span><b>#1041</b>Sreyneang · 2 items<i>$5.50</i></span>
+            <span><b>#1040</b>Vibol · 1 item<i>$3.00</i></span>
+            <span><b>#1039</b>Chantha · 4 items<i>$11.10</i></span>
           </div>
-          <div className="mk-prog"><span style={{ width: '64%' }} /></div>
-          <div className="mk-thumbs"><i /><i /><i /></div>
         </div>
+      </Win>
+      <div className="mk-tg">
+        <div className="mk-tg__head"><span>✕ Close</span><b>Mini Shop<small>bot</small></b><span>⋯</span></div>
+        <div className="mk-tg__body">
+          <div className="mk-tg__cats"><span className="on">All</span><span>Coffee</span><span>Bakery</span></div>
+          <div className="mk-tg__grid">
+            {items.map(([name, price, c], i) => (
+              <div key={name} className="mk-tg__item">
+                <i style={{ background: c }} />
+                <b>{name}</b>
+                <small>{price}<em>{i === 0 ? '1' : '+'}</em></small>
+              </div>
+            ))}
+          </div>
+        </div>
+        <span className="mk-tg__main">View cart · $7.80</span>
       </div>
-    </Win>
+    </>
   );
 }
 
@@ -243,15 +227,43 @@ function Desk() {
   );
 }
 
+/* School management: dashboard with class attendance */
+function School() {
+  const students: [string, 'P' | 'A' | 'L'][] = [['Sok Dara', 'P'], ['Chan Sreyneang', 'P'], ['Kim Vibol', 'L'], ['Heng Chantha', 'A'], ['Lim Sophea', 'P']];
+  return (
+    <Win style={{ left: '7%', top: '10%', width: '86%', height: '76%' }}>
+      <Bar title="school / dashboard" right="Term 1" />
+      <div className="mk-cols">
+        <div className="mk-side"><b>◈ School</b><span className="on">Dashboard</span><span>Students</span><span>Classes</span><span>Attendance</span><span>Grades</span><span>Fees <i>12</i></span></div>
+        <div className="mk-pad">
+          <div className="mk-over">Overview / today</div>
+          <div className="mk-h">Dashboard <span className="mk-badge">● Attendance 94%</span></div>
+          <div className="mk-grid3">
+            <div className="mk-box"><small>Students</small><strong>1,240</strong></div>
+            <div className="mk-box"><small>Teachers</small><strong>68</strong></div>
+            <div className="mk-box"><small>Classes</small><strong>42</strong></div>
+          </div>
+          <div className="mk-box mk-att">
+            <b>Class 10A · attendance</b>
+            {students.map(([name, s]) => (
+              <span key={name}>{name}<em className={`s-${s}`}>{s === 'P' ? 'Present' : s === 'A' ? 'Absent' : 'Late'}</em></span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Win>
+  );
+}
+
 export const MOCKUPS = {
   pastehub: PasteHub,
   formule: Formule,
   chatbot: Chatbot,
-  duskdash: DuskDash,
   cloner: Cloner,
-  video: Video,
+  shop: Shop,
   sales: Sales,
   desk: Desk,
+  school: School,
 };
 
 export type MockupKey = keyof typeof MOCKUPS;
